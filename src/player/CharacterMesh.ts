@@ -211,6 +211,8 @@ export class CharacterMesh {
   private readonly wings=new THREE.Group();
   private canopy=0;
   private roll=0;
+  brace=0;
+  smash=0;
   dodge(){this.roll=.61}
   get rolling(){return this.roll>0}
   private lastGround=false;
@@ -485,6 +487,8 @@ export class CharacterMesh {
   public update(dt:number, state:CharacterAnimState, velocity:THREE.Vector3, rope:SwingVisualState, handSide:number, carrying=false, throwTime=0) {
     this.time += dt;
     const speed = Math.hypot(velocity.x,velocity.z);
+    const brace=this.brace;
+    const smash=this.smash;
     const climb = state==='climb';
     const run = state === 'walk' || state === 'sprint';
     const ground = run || state === 'idle';
@@ -516,13 +520,13 @@ export class CharacterMesh {
     if (climb) this.phase += dt*Math.min(16,Math.hypot(speed,velocity.y)*2.4)*Math.sign(velocity.y||1);
     if (run) this.phase += dt * Math.min(21, 7+speed*1.06);
     const stride = Math.min(1,speed/8);
-    const height = ground ? (run ? .868+.053*Math.cos(2*this.phase) : .94) - this.impact : .92;
+    const height = ground ? (run ? .868+.053*Math.cos(2*this.phase) : .94) - this.impact-.139*brace-.287*smash : .92;
     this.hips.position.y += (height-this.hips.position.y)*blend;
     if(this.roll>0)this.hips.position.y=.94-.42*tuck;
     const lean = flight?.08:climb ? .09 : freefall ? .06 : swing ? .17 - rise*.49 : ground ? .08 + .25*stride + this.impact*2 : .57-rise*.51;
-    dampAngle(this.torso.rotation,'x',lean,.085,dt);
+    dampAngle(this.torso.rotation,'x',lean-.43*brace+1.11*smash,.085,dt);
     this.torso.rotation.z += ((swing ? rope.bankAngle*.43 : 0)-this.torso.rotation.z)*blend;
-    const twist = run ? .18*Math.sin(this.phase) : swing ? -.29*handSide : .042*Math.sin(this.time*2);
+    const twist = brace?.29*brace:run ? .18*Math.sin(this.phase) : swing ? -.29*handSide : .042*Math.sin(this.time*2);
     this.torso.rotation.y += (twist-this.torso.rotation.y)*blend;
     this.head.rotation.x=this.roll>0?.83*tuck:-this.torso.rotation.x*.62-(freefall?1.5:flight?Math.min(2,speed*.06):0)*.36;
     for (const {side,thigh,shin,boot,arm,forearm,fingers} of this.limbs) {
@@ -569,14 +573,23 @@ export class CharacterMesh {
         spread = swing ? .97 : 1.37 - .22*rise;
         elbow = swing ? -.34 : -.19;
       }
+      if(brace>0 || smash>0){
+        hip=THREE.MathUtils.lerp(hip,brace?-.61-side*.44:-.94,brace||smash);
+        knee=THREE.MathUtils.lerp(knee,brace?.92+side*.32:1.55,brace||smash);
+      }
       if(this.roll>0){hip=-2.42*tuck;knee=2.64*tuck;armPitch=-1.72*tuck;spread=.21;elbow=-1.2*tuck;}
       thigh.rotation.x += (hip-thigh.rotation.x)*blend;
-      thigh.rotation.z += (-side*(freefall ? .24 : climb ? .18 : ground ? .044 : lead ? .61 : .26)-thigh.rotation.z)*blend;
+      thigh.rotation.z += (-side*(brace || smash?.36:flight?.085:freefall ? .24 : climb ? .18 : ground ? .044 : lead ? .61 : .26)-thigh.rotation.z)*blend;
       damp(shin.rotation,'x',knee,ground ? .034 : .068,dt);
       boot.rotation.x += ((climb ? .19-hip-knee : ground ? -hip-knee : .48)-boot.rotation.x)*blend;
-      if(this.rival==='Hulk' && throwTime>0){
-        armPitch=-2.8*Math.min(1,throwTime*3);elbow=-.37;spread=.62;
-      }else if(carrying || (throwTime>0 && (!this.rival || side===1))){
+      if(brace>.02){
+        armPitch=-.82+.075*side+.085*Math.sin(this.time*5);
+        elbow=-.62+.14*side;spread=.064;
+      }else if(smash>.01){
+        armPitch=-1.19;elbow=-.12;spread=.4;
+      }else if(this.rival==='Hulk' && throwTime>0 && !carrying){
+        armPitch=-2.78;elbow=-.37;spread=.62;
+      }else if(carrying || (throwTime>0 && (!this.rival || side===(this.rival==='Captain America'?-1:1)))){
         armPitch = carrying ? -2.89 : -1.33;
         spread = .22;
         elbow = -.25;
@@ -592,7 +605,7 @@ export class CharacterMesh {
         this.target.setFromEuler(this.angles.set(armPitch,0,-side*spread,'ZXY'));
       }
       // Curl the fingers around a taut line and spread them on a dive.
-      const grip=swing && lead || carrying;
+      const grip=swing && lead || carrying || brace>.1 || smash>.1;
       fingers.rotation.x=THREE.MathUtils.damp(fingers.rotation.x,grip?-1.43:ground?-.38:-.12,23,dt);
       arm.quaternion.slerp(this.target,1-Math.exp(-22*dt));
       forearm.rotation.x += (elbow-forearm.rotation.x)*blend;

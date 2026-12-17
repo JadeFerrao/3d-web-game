@@ -8,13 +8,24 @@ Run `npm ci` on a fresh checkout, then `npm run dev`. Open the local address pri
 
 **Play story** resumes the most recent campaign scene on this browser and origin. The save key is `skyhook.story.v1`. A timeout restarts the current scene. At zero health, press Enter or click **Respawn**. Free roam uses the last safe landing in the current session. Reaching the city boundary stops outward movement and keeps mission progress.
 
-**Heroes** shows the four playable free-roam models. Iron Man has a faster glide, Hulk jumps higher and absorbs harder landings, Captain America takes less damage from attacks and collisions, and Black Widow sprints faster. They share the web controls. Press Esc and open Heroes to change in place. Kai and Voltra remain in the story.
+## Free roam
+
+Choose **Heroes** to deploy or change characters. During free roam, press Esc and open Heroes to change in place. Each hero has a primary attack on **F**, **left click** or **J**. In story mode those inputs return to Kai’s web controls. Only Kai can attach webs, catch helicopters, climb walls, use the wingsuit and call Voltra.
+
+| Hero | Primary attack | Movement and equipment |
+| --- | --- | --- |
+| Iron Man | Repulsor | Hold Space to ascend, release to hover, Ctrl to descend and Shift to boost |
+| Hulk | Ground smash | Space to leap. Smash in midair to dive and send nearby cars flying on landing |
+| Captain America | Throw a returning shield | Enhanced jump, sprint and resistance to attacks and vehicle impacts |
+| Black Widow | Widow’s Bite stuns officers | Ctrl to dodge in the direction of movement |
+
+Iron Man and Hulk can lift and throw nearby vehicles with G or smash them with X. All four can talk to residents with T.
 
 The mission list contains ten chapters. After either ending, **Reset story** opens a confirmation. Confirming clears the campaign score, ending and checkpoint, locks chapters 2–10 and starts Late Shift. **Free roam** remains available independently.
 
 Start near Midtown High School and Riverside Park. The minimap marks schools with S, hospitals with + and banks with $. The central district has custom building exteriors, station platforms, public gardens and school buses.
 
-## Movement
+## Skyhook controls
 
 | Input | Action |
 | --- | --- |
@@ -27,7 +38,6 @@ Start near Midtown High School and Riverside Park. The minimap marks schools wit
 | Y | Catch or release a helicopter above you within 145 m |
 | G / X | Lift and throw a vehicle / smash it. Aim at another car before throwing |
 | J | Web shot. Aim at glass or use in combat |
-| T | Talk to nearby residents or call Pepper |
 | C | Call Voltra after Sparks. Seven seconds of charged webs, 24-second cooldown |
 | N / B | Advance weather and time / toggle bloom |
 | Esc / F3 | Pause / show diagnostics |
@@ -36,7 +46,7 @@ Start near Midtown High School and Riverside Park. The minimap marks schools wit
 
 Mission prompts take priority over ordinary keyboard bindings. W reinforces the helicopter in Late Shift. Q dodges in Sparks and E webs Mirage, temporarily replacing those camera turns. Use the mouse to aim at the amber pulse. F fires blasts during Times Square Swarm, so use left mouse to swing. J targets the fight in Heavy Money, The Mask Slips and Borrowed Sky. C now calls Voltra, V drops from walls, and R lifts rubble in Just Kai.
 
-Hold M on the train and again on the flood bus. Press H before using J against Dreadweight. In Borrowed Sky, break the shield, climb the spire and fight on the roof. The base, climb, and summit have separate checkpoints. Space or Enter skips dialogue. Choose 1 to save the cure or 2 to destroy the archive.
+Hold M to brake the train. In High Water, stand on the south side of the bus and hold M. Tension takes time to build. Pull the bus seven metres toward safety. Releasing the line lets the current drag it back under Crossrail. Press H before using J against Dreadweight. In Borrowed Sky, break the shield, climb the spire and fight on the roof. The base, climb, and summit have separate checkpoints. Space or Enter skips dialogue. Choose 1 to save the cure or 2 to destroy the archive.
 
 ## Authoring and checks
 
@@ -45,3 +55,5 @@ Hold M on the train and again on the flood bus. Press H before using J against D
 - Re-render changed voice lines with `python scripts/voices.py MODEL.onnx VOICES.bin`. To render only the first Kai reply, append `0-intro-1`. Append `city` for residents. The browser uses bundled audio. See [credits](CREDITS.md).
 - Mission rules are in [MissionSystem.ts](src/ui/MissionSystem.ts), scenery in [Incidents.ts](src/campaign/Incidents.ts) and [Locations.ts](src/campaign/Locations.ts), and cinematics in [Story.ts](src/ui/Story.ts).
 - Run `npm test` for simulations and `npm run build` for production. With Vite running and Playwright Chromium installed, use `npm run test:browser -- http://127.0.0.1:5173/` with the actual server port. Screenshots go to `screenshots/skyhook`.
+
+Run `node scripts/roster.mjs http://localhost:5173/` against the local game to check all four attacks, the free-roam menu, and the confirmed story reset in a separate browser profile.

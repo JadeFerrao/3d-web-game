@@ -44,6 +44,7 @@ class Game {
   private firstPlay=true;
   private incidents:Incidents;
   private wrist=new THREE.Vector3();
+  private leftWrist=new THREE.Vector3();
   private response:StreetResponse;
   private health=100;
   private dead=false;
@@ -126,7 +127,7 @@ class Game {
 
     this.input = new InputManager(canvas);
     this.missions=new MissionSystem();
-    this.incidents=new Incidents(scene,city.transit);
+    this.incidents=new Incidents(scene,city.transit,physics);
     this.response=new StreetResponse(scene,physics,traffic.fleet,(amount,reason)=>this.damage(amount,reason));
     player.swinger.trees=city.treeHooks;
     player.swinger.helicopter=this.incidents.patrol.hull.position;
@@ -338,12 +339,14 @@ class Game {
     this.input.reserved=m.action && ['Q','E','F','W'].includes(m.key)?'Key'+m.key:'';
     this.player.wear(m.phase==='roam'?roster[this.hud.activeHero].name:'Skyhook');
     this.player.powerless=m.powerless;
+    this.city.weather.storm=m.index===5;
+    this.incidents.sceneChanged(m);
     if(m.phase==='intro' || m.phase==='roam' || respawn)this.health=100;
     if(!respawn && m.phase==='roam')this.safe.copy(m.spawn);
     const streetScene=m.index>=2 && m.index<=8;
     this.traffic.drivers.closure=streetScene ? {
       x:(m.spawn.x+m.target.x)/2,z:(m.spawn.z+m.target.z)/2,
-      radius:m.index===5||m.index===6?23:15
+      radius:m.index===5?45:m.index===6?23:15
     } : null;
     if(m.phase==='roam' && respawn)this.traffic.drivers.reset();else this.traffic.reset();
     this.response.reset();
@@ -454,6 +457,9 @@ class Game {
     this.player.swinger.assisted=mission.ally>0;
     const fixedDt = CONFIG.physics.fixedTimeStep;
     while (this.accumulator >= fixedDt && subSteps < CONFIG.physics.maxSubSteps) {
+      this.player.inFlood=mission.index===5 && Math.abs(this.scratchPlayerPos.x+90)<11.8 &&
+        this.scratchPlayerPos.z< -132 && this.scratchPlayerPos.z> -201 && this.scratchPlayerPos.y<2;
+      this.player.tension=this.player.inFlood?mission.tension:0;
       if(mission.index===1){
         this.trainPoint.set(mission.target.x,14.67,-180);
         this.player.anchorTo(this.trainPoint);
@@ -522,13 +528,13 @@ class Game {
     if(!mission.m && this.player.isGrounded() && !this.response.wanted && speed<12)this.safe.copy(pos);
     this.traffic.update(dt,pos,!mission.m);
     this.city.updateDetail(pos);
-    this.response.update(dt,pos);
+    this.response.update(dt,pos,this.player);
     if(this.dead)return;
     this.updateWindStreaks(dt,speed);
     const phase=mission.phase;
     mission.update(dt,pos,this.scratchCamDir,this.pressed,this.input.isKeyDown('KeyM'));
     if(mission.phase!==phase){this.startScene();return}
-    if(mission.notice.includes('expired')){
+    if(mission.notice.includes('Retrying this scene')){
       this.startScene(true);this.hud.say('Retry',mission.notice);return;
     }
     if(mission.subtitle){
@@ -544,7 +550,8 @@ class Game {
     }
     if((mission.hit && mission.index!==3) || (mission.index===5 && this.input.isKeyDown('KeyM')))this.player.throwTime=.28;
     this.player.mesh.getHandWorldPos(this.wrist,1);
-    this.incidents.show(mission,pos,dt,false,this.wrist);
+    if(mission.index===5)this.player.mesh.getHandWorldPos(this.leftWrist,-1);
+    this.incidents.show(mission,pos,dt,false,this.wrist,this.leftWrist);
     const bonus=this.traffic.takeReward();
     mission.score+=bonus;
     const missionStatus=mission.status();

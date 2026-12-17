@@ -197,28 +197,36 @@ async function simulate() {
   keys.clear();
   for(let i=0;i<110;i++)tick();
   assert(impact<12 && player.isGrounded(),'Wingsuit cushions the landing '+impact);
-  const speeds=[];
+  const heights=[];
   for(const name of ['Iron Man','Hulk','Captain America','Black Widow']){
     player.wear(name);
     player.reset(false,new THREE.Vector3(0,1.1,40));
+    player.swinger.helicopter=new THREE.Vector3(0,60,40);
     for(let i=0;i<8;i++)tick();
-    keys.add('KeyW');keys.add('ShiftLeft');
-    for(let i=0;i<40;i++)tick();
-    const sprint=-player.rigidBody.linvel().z;
-    keys.clear();keys.add('Space');tick();
-    const launch=player.rigidBody.linvel().y;
+    keys.add('KeyF');keys.add('KeyY');keys.add('Space');tick();
     input.wasKeyJustPressed=()=>false;
-    for(let i=0;i<95;i++)tick();
-    speeds.push({sprint,launch,glide:-player.rigidBody.linvel().z});
-    assert.equal(player.getStateLabel(),'GLIDE');
-    input.wasKeyJustPressed=press;
+    let top=0;
+    for(let i=0;i<100;i++){
+      tick();
+      assert(!player.isSwinging()&&!player.isAnchorAvailable());
+      assert(!['GLIDE','CLIMB','HELICOPTER'].includes(player.getStateLabel()));
+      top=Math.max(pos.y,top);
+    }
+    heights.push(top);
     keys.clear();
+    if(name==='Iron Man'){
+      for(let j=0;j<30;j++)tick();
+      assert.equal(player.getStateLabel(),'FLIGHT');
+      assert(Math.abs(player.rigidBody.linvel().y)<.1);
+      keys.add('ControlLeft');
+      for(let j=0;j<200;j++)tick();
+      assert(player.isGrounded());
+    }
+    input.wasKeyJustPressed=press;keys.clear();
   }
-  assert(speeds[0].glide>speeds[2].glide+5,JSON.stringify(speeds));
-  assert(speeds[1].launch>speeds[2].launch+5);
-  assert(speeds[3].sprint>speeds[2].sprint+3);
+  assert(heights[0]>30 && heights[1]>25 && heights[2]<5 && heights[3]<3,JSON.stringify(heights));
   player.wear('Skyhook');
-  console.log('Roster swaps, jet glide, Hulk jump and Widow sprint passed.');
+  console.log('Free roam web lockout, Iron Man flight and distinct jumps passed.');
   const pair=new MotorPool(scene,physics,2);
   player.reset(false,new THREE.Vector3(0,1.1,41));
   forward.set(0,-.06,-1).normalize();
@@ -243,6 +251,15 @@ async function simulate() {
     mission.advance();
     assert.equal(mission.phase,'fight');
     assert.equal(mission.activeScript,undefined);
+    if(i===5){
+      for(let j=0;j<160;j++)step('',false);
+      assert(mission.target.z<mission.origin.z-1);
+      for(let j=0;j<145;j++)step('',true);
+      assert(mission.busVelocity>0 && mission.tension>.9);
+      for(let j=0;j<160;j++)step('',false);
+      assert(mission.busVelocity<0 && mission.tension<.1);
+      mission.retry();
+    }
     if(i===0){
       mission.update(17,pos,forward,new Set(),false);
       assert.equal(mission.phase,'fight');
@@ -302,7 +319,7 @@ function checkTraffic(){
   }
   assert(horns>0,'Driver warns a blocking pedestrian');
   assert(drivers.cars.filter(c=>c.speed>1).length>35,'Vehicles keep moving');
-  for(const [x,z,radius] of [[118,.5,15],[-90,11,23],[0,102.5,23],[11.6,120.5,15]]){
+  for(const [x,z,radius] of [[118,.5,15],[-90,-149,45],[0,102.5,23],[11.6,120.5,15]]){
     drivers.closure={x,z,radius};
     drivers.reset();
     for(let step=0;step<1800;step++){

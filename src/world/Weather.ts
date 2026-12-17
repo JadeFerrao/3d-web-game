@@ -3,6 +3,8 @@ import * as THREE from 'three';
 const smooth=THREE.MathUtils.smoothstep;
 export class Weather {
   hour=7.3;
+  storm=false;
+  private stormStrength=0;
   readonly sky={
     sun:{value:new THREE.Vector3()},
     daylight:{value:1},dusk:{value:0},rain:{value:0},clockTime:{value:0}
@@ -45,7 +47,8 @@ export class Weather {
     const day=u.daylight.value=smooth(height,-.3,.25);
     const dusk=u.dusk.value=1-smooth(Math.abs(height),.015,.39);
     const night=1-day;
-    const rain=u.rain.value=Math.max(1-smooth(Math.abs(h-15),.39,1.25),
+    this.stormStrength=THREE.MathUtils.damp(this.stormStrength,this.storm?1:0,2.4,dt);
+    const rain=u.rain.value=Math.max(this.stormStrength,1-smooth(Math.abs(h-15),.39,1.25),
       1-smooth(Math.abs(h-21.75),.46,1.32));
     const sun=u.sun.value.set(-Math.cos(a)*.85,height,-.48).normalize();
     this.key.position.copy(sun).multiplyScalar(480);

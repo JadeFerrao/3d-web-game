@@ -231,6 +231,8 @@ export class AmbientTraffic {
       const x=nearby(lane+(i%2?1:-1)*10.32,player.x);
       const phase=i*1.3+this.time*.1;
       const z=nearby(((i*7)%6-3)*90+45+27*Math.sin(phase),player.z);
+      const area=this.drivers.closure;
+      if(area && Math.abs(area.x-x)<area.radius && Math.abs(area.z-z)<area.radius)continue;
       if((x-player.x)**2+(z-player.z)**2<8100)this.pet(i,x,z,Math.cos(phase)<0?Math.PI:0,true);
     }
     for(let i=0;i<68;i++){

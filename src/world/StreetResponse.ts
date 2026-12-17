@@ -46,6 +46,11 @@ export class StreetResponse {
   private flash=0;
   private reload=0;
   private slam=false;
+  private windup=0;
+  private travel=0;
+  private returning=false;
+  private shieldDir=new T.Vector3();
+  private next=new T.Vector3();
   private shield?:T.Object3D;
   private heldShield?:T.Object3D;
   private start=new T.Vector3();
@@ -78,7 +83,7 @@ export class StreetResponse {
     if(this.heldShield)this.heldShield.visible=true;
     this.heldShield=undefined;
     this.slam=this.stun=this.ring.visible=this.bolt.visible=this.muzzle.visible=false;
-    this.reload=this.flash=this.pulse=0;
+    this.reload=this.flash=this.pulse=this.windup=0;
   }
   reset(){
     this.cancelPower();
@@ -90,15 +95,22 @@ export class StreetResponse {
     if(!kit)return;
     const p=player.getPosition(this.originPower);
     this.reload=Math.max(0,this.reload-dt);
+    if(this.heldShield && this.shield)this.moveShield(dt,p);
     if(this.slam && !player.isGrounded()){
       const v=player.rigidBody.linvel();
       player.rigidBody.setLinvel({x:v.x,y:-45,z:v.z},true);
       return;
     }
-    if(!this.slam && (!trigger || this.reload || player.carrying))return;
+    if(!this.slam && (!trigger || this.reload || player.carrying || this.heldShield))return;
     player.throwTime=.34;
-    if(kit.attack==='Smash' && !player.isGrounded()){
-      this.slam=true;return;
+    if(kit.attack==='Smash'){
+      if(!this.slam){
+        this.windup=player.isGrounded()?.23:0;
+        this.slam=true;
+        return;
+      }
+      if((this.windup-=dt)>0)return;
+      player.throwTime=0;
     }
     this.reload=kit.cooldown;
     player.mesh.getHandWorldPos(this.hand,1);
@@ -111,7 +123,6 @@ export class StreetResponse {
         o.hurt=3;this.wantedTime=24;this.hurt(12,'Officer struck');
       }
     }else{
-      this.shoot(p,cam,dir,kit.attack);
       if(kit.attack==='Shield'){
         this.heldShield=player.mesh.root.getObjectByName('shield')!;
         if(!this.shield){
@@ -120,16 +131,44 @@ export class StreetResponse {
         }
         this.heldShield.visible=false;
         this.shield.visible=true;
-        this.start.copy(this.hand);this.finish.copy(this.aim);
-      }
+        this.heldShield.getWorldPosition(this.start);
+        this.shield.position.copy(this.start);
+        this.finish.copy(cam).addScaledVector(dir,32);
+        this.returning=false;this.travel=0;
+      }else this.shoot(p,cam,dir,kit.attack);
     }
     return kit.attack;
   }
+  // Sweep the outbound path each physics tick so a moving vehicle can intercept it.
+  private moveShield(dt:number,p:T.Vector3){
+    const disk=this.shield!,mount=this.heldShield!;
+    this.travel+=dt;
+    if(!this.returning){
+      const t=Math.min(1,this.travel/.53);
+      this.next.lerpVectors(this.start,this.finish,t);
+      this.next.y+=Math.sin(Math.PI*t)*.37;
+      const delta=this.shieldDir.subVectors(this.next,disk.position);
+      const d=delta.length();
+      if(d>.001 && this.shoot(p,disk.position,delta.normalize(),'Shield',d+.08)){
+        disk.position.copy(this.aim);this.returning=true;
+      }else{
+        disk.position.copy(this.next);
+        this.returning=t>=1;
+      }
+    }else{
+      mount.getWorldPosition(this.hand);
+      const delta=this.shieldDir.subVectors(this.hand,disk.position);
+      if(delta.length()<=dt*68 || this.travel>1.5){
+        mount.visible=true;disk.visible=false;this.heldShield=undefined;
+      }else disk.position.addScaledVector(delta.normalize(),dt*68);
+    }
+    disk.rotation.set(1.08,.36*Math.cos(this.travel*7),this.travel*32);
+  }
   private originPower=new T.Vector3();
-  shoot(p:T.Vector3,cam:T.Vector3,dir:T.Vector3,kind='Web'){
+  shoot(p:T.Vector3,cam:T.Vector3,dir:T.Vector3,kind='Web',segment=0){
     this.stun=kind==='Widow’s Bite';
     const shield=kind==='Shield';
-    const range=this.stun?20:shield?32:84;
+    const range=this.stun?20:shield?segment:84;
     this.flash=shield?0:this.stun?.25:.16;
     this.muzzle.material.color.setHex(kind==='Web'?0xedffff:0x61dfff);
     const hit=this.physics.castRay(cam,dir,range,true,packCollisionGroups(G.PLAYER,kind==='Web'?G.WORLD:G.WORLD|G.PROP));
@@ -137,16 +176,18 @@ export class StreetResponse {
     for(const o of this.officers){
       const v=this.path.copy(o.actor.root.position);v.y+=1;
       v.sub(cam);
-      if(v.length()<Math.min(hit?.distance??range,30) && v.normalize().dot(dir)>.985){
+      const along=v.dot(dir);
+      const intersects=shield ? v.lengthSq()-along*along<.76**2 : along>0 && along*along>v.lengthSq()*.992;
+      if(intersects && along>0 && along<Math.min(hit?.distance??range,30)){
         this.aim.copy(o.actor.root.position);this.aim.y+=1;
-        o.hurt=this.stun?6:2.5;this.wantedTime=24;this.hurt(9,'Police response');return;
+        o.hurt=this.stun?6:2.5;this.wantedTime=24;this.hurt(9,'Police response');return true;
       }
     }
-    if(!hit || this.stun)return;
+    if(!hit || this.stun)return false;
     if(!hit.collider.parent()?.isFixed()){
-      this.fleet.strike(hit.collider.handle,dir);return;
+      this.fleet.strike(hit.collider.handle,dir);return true;
     }
-    if(hit.collider.halfExtents().y<4 || Math.abs(hit.normal.y)>.1)return;
+    if(hit.collider.halfExtents().y<4 || Math.abs(hit.normal.y)>.1)return true;
     this.aim.copy(hit.point);
     const ext=hit.collider.halfExtents(),c=hit.collider.translation();
     const side=Math.abs(hit.normal.z)>.5;
@@ -159,7 +200,7 @@ export class StreetResponse {
     const y=(Math.floor((hit.point.y-.36)*rows/h)+.5)*h/rows+.36;
     if(side)this.aim.x=center;else this.aim.z=center;
     this.aim.y=y;
-    if(p.distanceTo(this.aim)>90)return;
+    if(p.distanceTo(this.aim)>90)return true;
     this.age=0;this.origin.copy(this.aim).addScaledVector(hit.normal,.06);
     const scar=new T.Mesh(this.glass,this.crack);
     scar.position.copy(this.origin);scar.scale.set(w/cols*.91,h/rows*.83,1);
@@ -167,21 +208,13 @@ export class StreetResponse {
     this.scene.add(scar);this.scars.push(scar);
     if(this.scars.length>32)this.scene.remove(this.scars.shift()!);
     this.wantedTime=13;
+    if(shield)this.aim.copy(hit.point);
+    return true;
   }
-  update(dt:number,p:T.Vector3){
+  update(dt:number,p:T.Vector3,player:PlayerController){
     this.wantedTime-=dt;this.age+=dt;this.flash-=dt;
-    if(this.heldShield && this.shield){
-      const t=1-this.reload/1.04;
-      if(t>=1){
-        this.heldShield.visible=true;this.heldShield=undefined;this.shield.visible=false;
-      }else{
-        this.heldShield.getWorldPosition(this.hand);
-        if(t<.5)this.shield.position.lerpVectors(this.start,this.finish,t*2);
-        else this.shield.position.lerpVectors(this.finish,this.hand,t*2-1);
-        this.shield.position.y+=Math.sin(t*2*Math.PI)*.72;
-        this.shield.rotation.set(1.08,.36*Math.cos(t*7),t*32);
-      }
-    }
+    if(this.flash>0 && player.kit)player.mesh.getHandWorldPos(this.hand,1);
+    player.mesh.smash=Math.max(0,Math.min(1,this.pulse*3));
     this.pulse-=dt;
     this.ring.visible=this.pulse>0;
     if(this.ring.visible){

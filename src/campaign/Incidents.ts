@@ -1,3 +1,5 @@
+import RAPIER from '@dimforge/rapier3d-compat';
+import {PhysicsWorld,CollisionGroup as G,packCollisionGroups} from '../physics/PhysicsWorld';
 import {schoolBus} from '../world/SchoolBus';
 import * as T from 'three';
 import {nearby} from '../world/Drivers';
@@ -42,6 +44,11 @@ export class Incidents {
   private driver=new Cast();
   private set=new T.Group();
   private bus=bus();
+  private foam=new T.InstancedMesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),
+    new T.MeshBasicMaterial({color:0xd1e3dd,transparent:true,opacity:.58,depthWrite:false}),128);
+  private flood=new T.Mesh(new T.PlaneGeometry(23.6,72,38,103).rotateX(-Math.PI/2),
+    new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.23,metalness:.12,transparent:true,opacity:.93}));
+  private tint=new T.Color();
   private water=new T.Mesh(new T.PlaneGeometry(31,120,20,72),new T.MeshStandardMaterial({
     color:0x167d99,metalness:.31,roughness:.22,transparent:true,opacity:.79,side:T.DoubleSide
   }));
@@ -51,6 +58,7 @@ export class Incidents {
   private warning=new T.Mesh(new T.RingGeometry(.95,1,72),new T.MeshBasicMaterial({color:0xff4930,side:T.DoubleSide}));
   private halo=new T.Mesh(new T.TorusGeometry(.56,.041,6,32),new T.MeshBasicMaterial({color:0xffbb14,toneMapped:false}));
   private thread=new T.Mesh(new T.CylinderGeometry(.04,.022,1,8),new T.MeshBasicMaterial({color:0xeefaff}));
+  private towLine=this.thread.clone();
   private spark=new T.Line(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(new Float32Array(39),3)),
     new T.LineBasicMaterial({color:0x66eeff,toneMapped:false}));
   private time=0;
@@ -60,10 +68,26 @@ export class Incidents {
   private floaters=new T.Group();
   private locations=new Map<number,T.Group>();
   private cables=new T.Group();
-  constructor(scene:T.Scene,private train:Transit){
+  private busBody:RAPIER.RigidBody;
+  private busCenter=new T.Vector3();
+  sceneChanged(m:MissionSystem){
+    this.busBody.setEnabled(m.index===5 && m.action);
+    if(m.index!==5 || !m.action)return;
+    this.busBody.setTranslation(this.busCenter.copy(m.origin).setY(1.91),true);
+    this.busBody.setNextKinematicTranslation(this.busCenter);
+    // One train passes overhead while Kai is bracing the bus.
+    this.train.emergency(-151);
+  }
+  constructor(scene:T.Scene,private train:Transit,physics:PhysicsWorld){
+    this.busBody=physics.world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased());
+    physics.world.createCollider(RAPIER.ColliderDesc.cuboid(1.17,1.46,4.16)
+      .setCollisionGroups(packCollisionGroups(G.PROP,G.PLAYER)),this.busBody);
+    this.busBody.setEnabled(false);
     scene.add(this.set,this.patrol.hull);
-    this.set.add(this.med.hull,this.bus,this.water,this.rubble,this.drones,this.warning,this.halo,
-      this.spark,this.thread,this.floaters,this.cables,...this.copies.map(a=>a.root));
+    this.flood.geometry.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(this.flood.geometry.attributes.position.count*3),3));
+    this.foam.frustumCulled=false;
+    this.set.add(this.flood,this.foam,this.med.hull,this.bus,this.water,this.rubble,this.drones,this.warning,this.halo,
+      this.spark,this.thread,this.towLine,this.floaters,this.cables,...this.copies.map(a=>a.root));
     this.drones.frustumCulled=this.spark.frustumCulled=false;
     this.water.rotation.x=this.warning.rotation.x=-Math.PI/2;
     for(const name of ['Dreadweight','Voltra','Tidebreaker','Vale','Mom'])this.set.add(this.driver.get(name).root);
@@ -82,7 +106,14 @@ export class Incidents {
     for(let i=-1;i<2;i++)piece(this.cables,0xa0f149,i*.9,2.7,0,.075,5.5,.075).rotation.z=-i*.26;
     this.set.visible=false;
   }
-  show(m:MissionSystem,pos:T.Vector3,dt:number,cinema=false,hand?:T.Vector3){
+  private connect(line:T.Mesh,from:T.Vector3,end:T.Vector3){
+    line.visible=true;
+    line.position.lerpVectors(from,end,.5);
+    end.sub(from);
+    line.scale.y=end.length();
+    line.quaternion.setFromUnitVectors(this.up,end.normalize());
+  }
+  show(m:MissionSystem,pos:T.Vector3,dt:number,cinema=false,hand?:T.Vector3,left?:T.Vector3){
     const t=this.time+=dt,i=m.index;
     this.patrol.rotor.rotation.y=t*29;
     this.patrol.hull.position.set(nearby(0,pos.x),63+8*Math.sin(t*.5),nearby(63+67*Math.sin(t*.28),pos.z));
@@ -124,11 +155,42 @@ export class Incidents {
       });
       if(m.exposed)place(this.halo,0,.91);
     }else if(i===5){
-      actor('Tidebreaker',-5,1,-4);place(this.bus,0,-.72);this.bus.rotation.z=.1*Math.sin(t*4);
-      place(this.water,0,-.34);this.water.scale.setScalar(1);
-      const v=this.water.geometry.attributes.position;
-      for(let k=0;k<v.count;k++)v.setZ(k,.18*Math.sin(t*4+v.getY(k))+.19*Math.cos(v.getX(k)+t*3));
-      v.needsUpdate=true;this.water.geometry.computeVertexNormals();
+      actor('Tidebreaker',-7.9,.95,-3);
+      const tx=m.target.x,tz=m.target.z;
+      const yaw=.26*(1-m.tension)+.048*Math.sin(t*1.2);
+      place(this.bus,0,-.67+.054*Math.sin(t*2.3));
+      this.bus.rotation.set(.035*Math.cos(t*2.3)-.032*m.tension,yaw,.062*Math.sin(t*1.66));
+      if(m.action){
+        this.busBody.setNextKinematicTranslation(this.busCenter.copy(this.bus.position).setY(this.bus.position.y+1.48));
+        this.busBody.setNextKinematicRotation(this.bus.quaternion);
+      }
+      this.flood.visible=this.foam.visible=true;
+      this.flood.position.set(tx,0,-166);
+      const v=this.flood.geometry.attributes.position,colors=this.flood.geometry.attributes.color;
+      for(let k=0;k<v.count;k++){
+        const x=v.getX(k),z=v.getZ(k)-166,ax=Math.abs(x);
+        const wave=.064*Math.sin(t*3+z*1.6+x*.3)+.038*Math.sin(t*4+x*2-z);
+        const wake=Math.max(0,1-Math.abs(ax-1.42)/1.2)*Math.max(0,1-Math.abs(z-tz)/6);
+        const shade=1-.74*T.MathUtils.smoothstep(z,-195,-191)*(1-T.MathUtils.smoothstep(z,-169,-165));
+        const edge=T.MathUtils.smoothstep(z,-202,-191)*(1-T.MathUtils.smoothstep(z,-139,-130));
+        v.setY(k,.14+edge*(.75+wave+wake*.13+.063*Math.sin(x*4+t*4+z*.73)));
+        this.tint.setRGB(.068,.166,.176).multiplyScalar(shade*(1+wave*2.7+wake*.6));
+        colors.setXYZ(k,this.tint.r,this.tint.g,this.tint.b);
+      }
+      colors.needsUpdate=v.needsUpdate=true;
+      this.flood.geometry.computeVertexNormals();
+      for(let k=0;k<128;k++){
+        const side=k%2?1:-1;
+        const near=k<72;
+        const z=near?tz+4.3-((k*1.28+t*3.6)%10):-140-((k*7.33+t*4.5)%50);
+        const x=near?side*(1.21+.42*Math.cos(k*5+t))+(z-tz)*yaw:side*(.7+k*3.84%10);
+        const d=this.dummy;
+        d.position.set(tx+x,.93+.068*Math.sin(z*1.6+t*3+x*.3)+(near?.126:0),z);
+        d.scale.set(near?.09:.04,1,.13+k*.31%.64);
+        d.rotation.set(0,near?yaw+Math.sin(t+k)*.45:.06,0);
+        d.updateMatrix();this.foam.setMatrixAt(k,d.matrix);
+      }
+      this.foam.instanceMatrix.needsUpdate=true;
     }else if(i===6){
       place(this.drones,0,4);
       this.drones.count=135-Math.floor(m.value)*12;
@@ -170,16 +232,15 @@ export class Incidents {
       }
       attr.needsUpdate=true;this.spark.visible=true;
     }
-    if(!cinema && m.action && (m.shot>0 && i!==3 && i!==8 || (m.value>0 && (i===0||i===1||i===5)))){
-      this.thread.visible=true;
+    if(!cinema && m.action && (m.shot>0 && i!==3 && i!==8 || (i===5 && m.tension>.06) || (m.value>0 && (i===0||i===1)))){
       const end=this.temp.copy(m.target);
       if(i===1)end.set(pos.x+17,13.8,-179);
       if(i===6)end.y+=5;
-      if(i===5)end.y+=1.15;
-      this.thread.position.lerpVectors(hand??pos,end,.5);
-      end.sub(hand??pos);
-      this.thread.scale.y=end.length();
-      this.thread.quaternion.setFromUnitVectors(this.up,end.normalize());
+      if(i===5){
+        this.connect(this.towLine,left??pos,this.bus.localToWorld(end.set(-.95,1.09,4.14)));
+        this.bus.localToWorld(end.set(.95,1.09,4.14));
+      }
+      this.connect(this.thread,hand??pos,end);
     }
   }
 }

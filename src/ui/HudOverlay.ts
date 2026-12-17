@@ -189,6 +189,23 @@ export class HudOverlay {
       button.disabled=!this.campaign.allowed(index);
       button.querySelector('b')!.textContent=button.disabled?'🔒':index<this.campaign.unlocked?'✓':String(index+1).padStart(2,'0');
     });
+    if(id==='controls'){
+      const free=this.campaign.phase==='roam';
+      const entries=free?[
+        ['W A S D','Move'],['Mouse / Q E','Look and steer'],['F / Click / J','Use selected hero’s attack'],
+        ['Iron Man','Space to ascend, release to hover, Ctrl to descend, Shift to boost'],
+        ['Hulk','Space to leap. Smash in midair to dive into the ground'],
+        ['G / X','Iron Man or Hulk only · lift, throw or smash nearby cars'],
+        ['Captain America','Throw a returning shield · reduced collision and attack damage'],
+        ['Black Widow','Stun with Widow’s Bite · Ctrl to dodge'],
+        ['T','Talk to residents'],['N','Advance time and weather'],['Esc','Pause and change heroes']
+      ]:controls;
+      const panel=this.nodes.controls;
+      panel.querySelector('h2')!.textContent=free?'Free roam controls':'Story controls';
+      panel.querySelectorAll('.binding').forEach(row=>row.remove());
+      panel.querySelector('.back')!.insertAdjacentHTML('beforebegin',entries.map(([key,desc])=>
+        `<div class="binding"><kbd>${key}</kbd> ${desc}</div>`).join(''));
+    }
     this.nodes.reset.hidden=!this.campaign.complete || id!=='home';
     this.nodes[this.panel].hidden = true;
     this.nodes[id].hidden = false;
@@ -225,7 +242,7 @@ export class HudOverlay {
     this.nodes['debug-body'].hidden = !this.debugVisible;
   }
 
-  public update(dt:number,s:DebugSnapshot,m:MissionStatus,camera:THREE.Camera,carHint:string,health:number,wanted:boolean) {
+  public update(dt:number,s:DebugSnapshot,m:MissionStatus,camera:THREE.Camera,carHint:string,health:number,wanted:boolean,cooldown:number) {
     const n = this.nodes;
     this.elapsed += dt;
     if((this.speechTime-=dt)<=0)this.nodes.speech.hidden=true;
@@ -243,7 +260,7 @@ export class HudOverlay {
       if (behind) {p.x = p.x<0 ? -1000 : 1000; p.z = -1; p.y=0;}
       p.applyMatrix4(camera.projectionMatrix);
       n.marker.style.left = THREE.MathUtils.clamp(50+p.x*50,7,93)+'%';
-      n.marker.style.top = THREE.MathUtils.clamp(50-p.y*50-7,10,86)+'%';
+      n.marker.style.top = THREE.MathUtils.clamp(50-p.y*50-(this.campaign.index===5?14:7),10,86)+'%';
       n.marker.textContent = (p.x<-.86?'◀  ':'')+Math.round(dist)+' m'+(p.x>.86?'  ▶':'');
     }
     this.mapTime += dt;
@@ -253,19 +270,19 @@ export class HudOverlay {
     n.brief.hidden=c.phase==='roam';
     n.hp.textContent=String(Math.ceil(health));
     n.life.style.width=health+'%';
-    n.ally.textContent=wanted?'POLICE PURSUIT':c.powerless?'POWERS OFFLINE':c.canCall?
+    const kit=c.phase==='roam'?roster[this.activeHero]:undefined;
+    n.ally.textContent=kit && cooldown>0?kit.attack+'  '+cooldown.toFixed(1)+' s':wanted?'POLICE PURSUIT':c.powerless?'POWERS OFFLINE':c.canCall?
       c.cooldown>0?'VOLTRA   '+Math.ceil(c.cooldown)+' s':'C   CALL VOLTRA':'';
     n.warning.textContent=c.danger?(c.index===3?'DANGER  /  Q':'DANGER  /  JUMP'):'';
     n.warning.hidden=!c.danger;
     n.timebar.hidden=!c.action;
     (n.charge as HTMLMeterElement).value=c.value/c.goal;
     n.timer.textContent=Math.ceil(c.remaining)+' s';
-    const jets=c.phase==='roam' && roster[this.activeHero].name==='Iron Man';
-    const hint=s.stateLabel==='HELICOPTER'?'Y  Release helicopter   /   Space  Launch':
-      s.stateLabel==='GLIDE'?(jets?'Release Space to cut jets   /   Ctrl  Dive':'Release Space to fold wings   /   Ctrl  Dive'):
+    const hint=kit?(carHint?carHint+'   /   F  '+kit.attack:kit.hint):s.stateLabel==='HELICOPTER'?'Y  Release helicopter   /   Space  Launch':
+      s.stateLabel==='GLIDE'?'Release Space to fold wings   /   Ctrl  Dive':
       s.stateLabel==='CLIMB'?'W S  Climb   /   Space  Kick off   /   V  Drop':
       s.swinging?'Aim upward to climb   /   Shift  Reel in   /   Space  Launch':
-      !s.grounded && s.playerPos.y>80?(jets?'Space  Repulsors   /   Ctrl  Dive':'Space  Wingsuit   /   Ctrl  Dive'):
+      !s.grounded && s.playerPos.y>80?'Space  Wingsuit   /   Ctrl  Dive':
       c.action?c.m.objective:carHint || (this.elapsed<10?'F  Swing   /   J  Web shot   /   Y  Hook helicopter':'');
     n.tips.hidden=!hint;
     n.tips.textContent=hint;

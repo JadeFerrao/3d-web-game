@@ -58,7 +58,7 @@ export class GameAudio {
     const ticket=this.ticket;
     this.talking=true;
     try{
-      const data=await fetch('/sound/'+scene+'-'+index+'.mp3');
+      const data=await fetch('/sound/'+scene+'-'+index+'.mp3?v=canal2');
       const buffer=await ctx.decodeAudioData(await data.arrayBuffer());
       if(ticket!==this.ticket)return;
       const source=this.voice=ctx.createBufferSource();

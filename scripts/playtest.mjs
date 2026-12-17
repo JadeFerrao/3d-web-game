@@ -46,18 +46,15 @@ try {
     await page.click('#patrol');
     await waitFor('#mission-title','Free roam');
     assert(await page.evaluate(()=>window.score.paused));
-    await page.keyboard.press('y');
-    await waitFor('#alt','HELICOPTER');
-    await page.waitForFunction(()=>parseInt(document.querySelector('#alt').textContent)>24,null,{timeout:6500});
-    await snap('hook');
-    await page.keyboard.press('y');await page.waitForTimeout(300);
-    assert(!/HELICOPTER/.test(await page.locator('#alt').textContent()));
-    await page.keyboard.down('f');
-    await waitFor('#alt','SWING');
-    await snap('swing');
-    await page.keyboard.up('f');
+    await page.keyboard.press('y');await page.keyboard.down('f');
+    await waitFor('#ally','Repulsor');await page.keyboard.up('f');
+    assert(!/HELICOPTER|SWING/.test(await page.locator('#alt').textContent()));
+    await page.keyboard.down('Space');await waitFor('#alt','FLIGHT');
+    await page.waitForFunction(()=>parseInt(document.querySelector('#alt').textContent)>24);
+    await page.keyboard.up('Space');await snap('hover');
+    await page.keyboard.down('Control');await waitFor('#alt','IDLE');await page.keyboard.up('Control');
     assert.deepEqual(errors,[]);
-    console.log('Free roam, helicopter, release and swing passed');
+    console.log('Free roam, repulsor, hover and landing passed');
   }else{
   await page.click('#play');
   await page.waitForTimeout(900);
@@ -104,7 +101,8 @@ try {
   await waitFor('#progress','2 / 3');
   await aim(154);await aim(154);await key('e');
   await next('High Water','flood');
-  await page.keyboard.down('m');await page.waitForSelector('#skip',{timeout:16000});await page.keyboard.up('m');
+  await page.keyboard.down('m');await waitFor('#objective','Pulling');await page.waitForTimeout(1100);await snap('rescue');
+  await page.waitForSelector('#skip',{timeout:16000});await page.keyboard.up('m');
   await next('Times Square','swarm');
   await key('c');await key('f',4,385);
   await next('The Mask Slips','theft');
@@ -137,11 +135,11 @@ try {
   assert.equal(await page.locator('[data-index]:disabled').count(),0);
   await page.click('#missions .back');await page.click('#play');await key('Backquote');
   await page.waitForTimeout(500);await snap('roam');
-  await page.keyboard.down('Space');await waitFor('#alt','GLIDE');await page.waitForTimeout(330);await snap('wings');await page.keyboard.up('Space');
+  await page.keyboard.down('Space');await waitFor('#alt','FLIGHT');await page.waitForTimeout(330);await snap('jets');await page.keyboard.up('Space');
   console.log(await debug());
-  await waitFor('#alt','ROLL');await snap('roll');await waitFor('#alt','IDLE');
+  await page.keyboard.down('Control');await waitFor('#alt','IDLE');await page.keyboard.up('Control');
   await key('n',4);await snap('weather');
-  console.log('Wingsuit, roll and recovery passed');
+  console.log('Iron Man flight and landing passed');
   assert.deepEqual(errors,[]);
   }
 }catch(e){console.log(e.message);throw e;

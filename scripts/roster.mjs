@@ -24,6 +24,18 @@ try{
     await snap('street'+i);
     assert(await p.locator('#brief').isHidden());
     assert(await p.locator('#marker').isHidden());
+    await p.keyboard.press('y');
+    await p.keyboard.down('f');
+    await p.waitForFunction(attack=>document.querySelector('#ally').textContent.includes(attack),['Repulsor','Smash','Shield','Widow'][i]);
+    assert(!/HOOK|SWING|GLIDE|HELICOPTER/.test(await p.locator('#alt').textContent()));
+    assert(!/Swing|Web shot|Hook helicopter/.test(await p.locator('#tips').textContent()));
+    await p.screenshot({path:dir+'power'+i+'.jpg',quality:94});
+    await p.keyboard.up('f');
+    if(i===3){
+      await p.keyboard.down('Control');
+      await p.waitForFunction(()=>document.querySelector('#alt').textContent.includes('ROLL'));
+      await p.keyboard.up('Control');
+    }
     console.log(await p.locator('#vitals b').textContent());
     await p.keyboard.press('Escape');
   }

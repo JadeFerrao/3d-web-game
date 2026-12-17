@@ -18,6 +18,8 @@ export class PlayerController {
   public mesh: CharacterMesh;
   kit?:Kit;
   private flying=false;
+  inFlood=false;
+  tension=0;
   private evade=0;
   get evading(){return this.evade>.58}
   get canLift(){return !this.powerless && (!this.kit || this.kit.name==='Hulk' || this.kit.name==='Iron Man')}
@@ -32,6 +34,7 @@ export class PlayerController {
     this.swinger.release(this.rigidBody);
     this.kit=roster.find(r=>r.name===name);
     this.flying=this.climbing=false;
+    this.mesh.smash=0;
     this.evade=this.mantle=this.vaultWindow=this.throwTime=0;
     const old=this.mesh.root;
     next.root.position.copy(old.position);
@@ -231,7 +234,7 @@ export class PlayerController {
     const ctrl=input.isKeyDown('ControlLeft') || input.isKeyDown('ControlRight');
     const kit=this.kit?.name;
     if(kit==='Iron Man'){
-      if(this.grounded)this.flying=false;
+      if(this.grounded && !input.isKeyDown('Space'))this.flying=false;
       if(input.isKeyDown('Space') || jump)this.flying=true;
       if(this.flying){
         this.grounded=false;
@@ -276,9 +279,9 @@ export class PlayerController {
 
     const hasMoveInput = this.scratchWishDir.lengthSq() > 0.0001;
     const isSprinting = input.isShiftDown() && hasMoveInput;
-    const maxGroundSpeed = this.powerless?(isSprinting?7:4.6):isSprinting
+    const maxGroundSpeed = this.inFlood?3.7:this.powerless?(isSprinting?7:4.6):isSprinting
       ? (kit==='Black Widow'?12:kit==='Captain America'?18:kit==='Iron Man'?11:CONFIG.player.sprintSpeed)
-      : CONFIG.player.walkSpeed;
+      : kit?5.1:CONFIG.player.walkSpeed;
 
     let vx = this.velocity.x;
     let vy = this.velocity.y;
@@ -300,7 +303,7 @@ export class PlayerController {
     } else {
       // Air steering (preserves high swing launch velocity!)
       if (hasMoveInput) {
-        const accel = CONFIG.player.airAcceleration * dt;
+        const accel = CONFIG.player.airAcceleration * dt * (kit?.22:1);
         const nextVx = vx + this.scratchWishDir.x * accel;
         const nextVz = vz + this.scratchWishDir.z * accel;
         const nextHorizSpeed = Math.hypot(nextVx, nextVz);
@@ -350,6 +353,11 @@ export class PlayerController {
       this.jumpBufferTimer = 0;
     }
 
+    if(this.inFlood && this.grounded && hasMoveInput){
+      const grip=1-.88*this.tension;
+      vx*=grip;
+      vz=vz*grip-.26*(1-this.tension);
+    }
     this.scratchRapierVel.x = vx;
     this.scratchRapierVel.y = vy;
     this.scratchRapierVel.z = vz;
@@ -425,7 +433,7 @@ export class PlayerController {
 
   public reset(street=false,checkpoint?:THREE.Vector3): void {
     this.swinger.release(this.rigidBody);
-    this.fallingSpeed=this.evade=0;this.suspended=this.flying=false;
+    this.mesh.brace=this.mesh.smash=this.tension=this.fallingSpeed=this.evade=0;this.suspended=this.flying=false;
     const start = checkpoint??(street ? this.scratchCastOrigin.set(0,1.1,129) : this.spawn);
     this.rigidBody.setTranslation(start, true);
     this.rigidBody.setLinvel(this.scratchWishDir.setScalar(0), true);
@@ -451,7 +459,11 @@ export class PlayerController {
 
     const horizSpeed = Math.hypot(this.velocity.x, this.velocity.z);
 
-    if(this.climbing) {
+    this.mesh.brace=THREE.MathUtils.damp(this.mesh.brace,this.grounded?this.tension:0,12,dt);
+    if(this.mesh.brace>.1 || (this.kit && this.throwTime>0 && !this.carrying)){
+      const target=this.mesh.brace>.1?Math.PI:cameraYaw+Math.PI;
+      this.mesh.root.rotation.y=this.facingYaw=rotateTowardAngle(this.facingYaw,target,dt*16);
+    }else if(this.climbing) {
       this.facingYaw = Math.atan2(this.wall.x,this.wall.z);
       this.mesh.root.rotation.y = this.facingYaw;
     } else if (this.swinger.isActive() && horizSpeed > 1.0) {
@@ -544,7 +556,7 @@ export class PlayerController {
   }
 
   public getStateLabel(): string {
-    return this.suspended?'BRACED':this.mesh.rolling?'ROLL':this.swinger.hanging?'HELICOPTER':this.swinger.lifting?'PULL':this.animState.toUpperCase();
+    return this.suspended || this.tension>.1?'BRACED':this.mesh.rolling?'ROLL':this.swinger.hanging?'HELICOPTER':this.swinger.lifting?'PULL':this.animState.toUpperCase();
   }
 
   private getLateralInput(input: InputManager): number {

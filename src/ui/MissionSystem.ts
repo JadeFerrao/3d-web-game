@@ -34,6 +34,8 @@ export class MissionSystem {
   notice='';
   mid=false;
   subtitle?:string;
+  busVelocity=0;
+  tension=0;
   private wave=-1;
   private savedWave=-1;
   readonly target=new THREE.Vector3();
@@ -89,6 +91,8 @@ export class MissionSystem {
     this.phase=phase;
     if(phase==='roam')this.ally=0;
     this.elapsed=this.value=this.boost=this.shot=this.dodge=0;
+    this.busVelocity=this.index===5?-.76:0;
+    this.tension=0;
     this.wave=this.savedWave=-1;
     this.mid=this.danger=false;this.hit=false;this.damage=0;this.subtitle=undefined;
     this.notice='';
@@ -99,6 +103,7 @@ export class MissionSystem {
       this.spawn.set(0,211.26,-298);this.origin.set(0,211.26,-316);
     }
     this.target.copy(this.origin);
+    if(this.index===5 && phase==='end')this.target.z+=this.goal;
     this.save();
   }
   retry(){
@@ -157,7 +162,7 @@ export class MissionSystem {
     }
     if(i===0)this.target.y=51-t*2.68+this.value*1.45;
     if(i===1)this.target.x+=this.trainSpeed*dt;
-    if(i===5)this.target.z=this.origin.z+Math.sin(t*.72)*3.4+t*.55;
+
     if(i===4){
       this.target.x=this.origin.x+(this.real-1)*5;
       this.target.y=1.53;
@@ -169,7 +174,23 @@ export class MissionSystem {
     const before=this.value;
     const power=this.ally?2:1;
     if(i===0 && tap && dist<57)this.value++;
-    if((i===1||i===5) && hold && (i===1 || dist<38))this.value+=dt*(this.ally?1.5:1);
+    if(i===1 && hold)this.value+=dt;
+    if(i===5){
+      // Positive Z leads back to dry ground. The web can pull but cannot push.
+      const distance=pos.distanceTo(this.target);
+      const braced=hold && distance<38 && pos.z>this.target.z+4.4 && pos.y<2 &&
+        Math.abs(pos.x-this.origin.x)<11.8 && pos.z< -132;
+      this.tension=THREE.MathUtils.damp(this.tension,braced?1:0,braced?4.4:8,dt);
+      const current=-.64-.14*Math.sin(t*1.6);
+      const drag=(current-this.busVelocity)*1.42;
+      const pull=this.tension*(this.ally?3.95:2.82);
+      this.busVelocity+=(drag+pull)*dt;
+      this.target.z+=this.busVelocity*dt;
+      this.value=Math.max(0,this.target.z-this.origin.z);
+      if(this.target.z<-168){
+        this.retry();this.notice='Bus swept under the tracks · Retrying this scene';return;
+      }
+    }
     if(i===2 && tap){this.boost=6;this.notice='Strength active · J to bind'}
     if(i===3 && tap && this.danger && this.savedWave!==wave){
       this.savedWave=wave;this.dodge=.5;this.value++;
@@ -209,11 +230,14 @@ export class MissionSystem {
   status():MissionStatus{
     let objective=this.m?.prompt??'Free roam';
     if(this.phase==='climb')objective='Scale Meridian Spire · W against wall + Shift';
+    else if(this.index===5 && this.action){
+      objective=this.tension>.5?'Keep holding M · '+(this.busVelocity<0?'Braking against the current':'Pulling toward dry ground'):this.m.prompt;
+    }
     else if(this.index===2 && this.boost)objective='Tap J to bind Dreadweight · '+Math.ceil(this.boost)+' s boost';
     else if(this.index===3)objective=this.danger?'Q  ·  Dodge now!':'Wait for the amber flash';
     else if(this.index===9 && this.phase==='summit')objective='J · Web Nullwright   /   C · Call Voltra';
     const progress=this.phase==='climb'?Math.floor(100*this.value/this.goal)+'%':
-      this.m?Math.floor(this.value)+' / '+this.goal:'';
+      this.index===5?this.value.toFixed(1)+' / '+this.goal+' m':this.m?Math.floor(this.value)+' / '+this.goal:'';
     return {title:this.m?.title??'Free roam',objective,progress,score:this.score,index:this.index,
       target:this.m?this.target:null,message:this.notice,hit:this.hit};
   }

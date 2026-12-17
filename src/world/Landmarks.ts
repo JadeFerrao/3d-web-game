@@ -252,18 +252,81 @@ export function landmarks(parent:T.Group,physics:PhysicsWorld,buildings:Building
     square.box(s*11.8,2.39,4.89,.105,4.78,.105,steel);
   }
   square.finish();
-  const canal=new Block(parent,-90,-14);
-  canal.box(0,6,0,25,1.71,8,0x858c91);
-  for(const x of [-10.65,10.65]){
-    canal.box(x,2.58,0,2,5.16,7.8,0x959da1);
-    physics.createStaticBox(-90+x,2.94,-14,1,2.58,3.9);
-  }
-  canal.sign('CANAL ST    /    UNDERPASS','#17514b',0,6,4.1,14,1.46);
-  physics.createStaticBox(-90,6.36,-14,12.5,.855,4);
-  for(let k=-11;k<=11;k++)canal.box(k,7.43,3.76,.076,1.32,.09,steel);
-  canal.box(0,8,3.76,23,.11,.13,steel);canal.finish();
+  canalCrossing(parent,physics);
   const spire=new Block(parent,0,-294.5);
   for(const x of [-16,-9,9,16])spire.box(x,105,.41,.63,210,.88,0x708692);
   for(const y of [8,80,160,203])spire.sign('M E R I D I A N    /    S P I R E','#162638',0,y,.15,18,2.16);
   spire.finish();
+}
+
+// Crossrail runs east-west above Canal Street. The station concourse spans
+// the intersection. Leave both traffic lanes open below the platform.
+function canalCrossing(parent:T.Group,physics:PhysicsWorld){
+  const b=new Block(parent,-90,-180);
+  const box=b.box.bind(b);
+  const solid=(x:number,y:number,z:number,w:number,h:number,d:number,color:number)=>{
+    box(x,y,z,w,h,d,color);
+    physics.createStaticBox(x-90,y+.36,z-180,w/2,h/2,d/2);
+  };
+  const bone=0xc2b8a1, dark=0x263439, iron=0x365651, mortar=0x6c5749;
+  // The rail bed already has a collider. Tie both platforms into its outer edges.
+  solid(0,8.62,0,56,1.0,24,dark);
+  for(const s of [-1,1]){
+    solid(0,9.67,7.06*s,56,1.22,9.68,0x8a8579);
+    box(0,10.30,2.53*s,56,.045,.43,0xeebf56);
+    for(let j=-28;j<=28;j++)box(j,10.93,11.82*s,.058,1.34,.058,dark);
+    for(const y of [10.45,11.02,11.60])box(0,y,s*11.82,56.1,.082,.1,dark);
+    for(let j=-2;j<=2;j++){
+      const x=j*12;
+      box(x,11.98,s*8.5,.108,3.4,.108,iron);
+      box(x,13.72,s*8.5,2.6,.15,.42,ink);
+      box(x,13.62,s*8.5,2.42,.08,.34,0xffecc6);
+    }
+    // Concrete shoulder walls, rusticated foundations and glazed brick courses.
+    for(const side of [-1,1]){
+      const x=side*18.75;
+      solid(x,4.06,s*10.52,18.5,8.12,2.94,mortar);
+      box(x,.87,s*12.04,18.63,1.74,.19,0x756f63);
+      for(let r=0;r<13;r++)for(let j=0;j<15;j++){
+        const px=side*(10.13+j*1.22+.43*(r%2));
+        box(px,2+r*.47,s*12.04,1.193,.444,.128,[0x8b5141,0x9c5a47,0x96513d,0x854b38][(r*7+j*13)%4]);
+      }
+      for(const col of [10.2,14.6,23.2]){
+        box(side*col,4.03,s*12.15,1.31,8.12,.64,bone);
+        for(const y of [.84,1.68,5.12,7.64])box(side*col,y,s*12.16,1.56,.29,.78,0x8f8878);
+        box(side*(col-.42),3.75,s*12.49,.13,3.5,.085,0x746d60);
+      }
+      // Black and yellow clearance boards on the leading edge of each pier.
+      box(side*9.93,2.42,s*12.56,.71,2.85,.1,0x151b1b);
+      for(let k=0;k<5;k++)box(side*9.93,1.36+.53*k,s*12.63,.74,.24,.06,0xfdb83f,side*.51);
+      b.sign('4.8 m','#ecae29',side*10.18,5.91,s*12.55,1.6,.84,s===1?0:Math.PI,'#10171a');
+      box(side*7.76,8.58,s*12.19,.52,.78,.32,0x131815);
+      box(side*7.76,8.58,s*12.39,.3,.45,.11,0xf7ab28);
+    }
+    // Curved stone ring with independent voussoirs, backed by a barrel vault.
+    for(let j=-15;j<=15;j++){
+      const x=j*.62;
+      const y=7.21-.027*x*x;
+      box(x,(8.16+y)*.5,s*11.77,.64,8.16-y,.62,mortar);
+      box(x,y+.32,s*12.21,.67,.71,.46,j%4?bone:0xa89e89,-Math.atan(.054*x));
+    }
+    box(0,7.42,s*12.34,1.02,1.06,.42,0xe1d6bc);
+    box(0,9.15,s*12.04,56,2.07,.48,iron);
+    for(let j=-27;j<28;j+=2)box(j,9.15,s*12.34,.109,2.02,.14,0x203637);
+    for(const y of [8.1,9.84,10.18])box(0,y,s*12.1,56,.154,.77,0x263e3b);
+    b.sign('CANAL STREET','#113934',0,9,s*12.55,10.56,1.48,s===1?0:Math.PI);
+    for(const x of [-17,17])b.sign('CROSSRAIL   •   PLATFORM  2','#163250',x,9,s*12.55,10.1,1.24,s===1?0:Math.PI);
+  }
+  for(let i=-9;i<=9;i++){
+    const y=7.21-.027*i*i;
+    solid(i,(8.13+y)/2,0,1,8.13-y,23.92,i%2?0x252a2b:0x2a3030);
+  }
+  for(let j=-3;j<=3;j++){
+    for(const x of [-5,5]){
+      box(x,6.27,j*3.52,1.73,.21,.66,0x141c20);
+      box(x,6.14,j*3.52,1.54,.123,.54,0xffd290);
+    }
+    for(const s of [-1,1])box(8.29*s,5.2,j*3.52,.24,.24,3.61,0x66483b);
+  }
+  b.finish();
 }

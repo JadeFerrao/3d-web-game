@@ -150,6 +150,8 @@ export class BlockoutCity {
     const pushInst = (asset: StreetModel, xf: InstanceTransform): void => {
       if((asset===treeSmall || asset===treeLarge || asset===lampCurved) &&
         sites.some(s=>s.turn===0 && Math.abs(s.x-xf.x)<12 && Math.abs(s.z+16.6-xf.z)<4))return;
+      if(Math.abs(xf.x+90)<17 && Math.abs(xf.z+180)<21 &&
+        [treeLarge,treeSmall,lampCurved,trafficLight].includes(asset))return;
       let arr = buckets.get(asset);
       if (!arr) {
         arr = [];
@@ -478,6 +480,7 @@ export class BlockoutCity {
       for(const offset of [16,46,66]){
         const x=i*90+side*10.43,z=j*90+offset;
         if(Math.abs(x)<12 && z>100 && z<165)continue;
+        if(Math.abs(x+90)<12 && Math.abs(z+180)<28)continue;
         const height=4.45+rng()*2.4;
         this.treeHooks.push(new THREE.Vector3(x,height+1,z));
         box(x,height*.46,z,.26,height,.26,0x553e2c);

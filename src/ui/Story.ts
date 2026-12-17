@@ -139,6 +139,9 @@ export class Story {
       if(opening && this.m.index===0){
         cam.position.set(-6+this.elapsed*2,54,72);
         cam.lookAt(0,50,97);
+      }else if(opening && this.m.index===5){
+        cam.position.set(-83-this.elapsed*2,5.5,-145);
+        cam.lookAt(-90,3.6,-168);
       }else if(opening){
         const focus=this.m.target;
         const distance=this.m.index===1?29:this.m.index===6?22:12;
@@ -151,6 +154,7 @@ export class Story {
         this.stage.position.copy(this.m.spawn);
         this.stage.position.y-=.9;
         if(role==='Mom' || role==='Pilot')this.stage.position.set(-7,.4,107);
+        if(role==='Vale' && this.m.index<8)this.stage.position.set(28,.36,-10);
         if(role==='Swarm'){
           cam.position.copy(this.m.target).add(this.velocity.set(4,6,13));
           cam.lookAt(0,6,90);
@@ -172,7 +176,7 @@ export class Story {
     const script=this.m.activeScript!;
     if(!this.audio.talking)this.gap+=dt;
     const duration=.64+script[this.line][1].split(' ').length*.31;
-    if(this.elapsed>duration && (this.gap>.21 || this.elapsed>duration+4)){
+    if(this.elapsed>duration && (this.gap>.21 || this.elapsed>duration+7)){
       if(++this.line>=script.length)this.skip();else this.speak();
     }
   }
