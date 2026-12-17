@@ -1,0 +1,26 @@
+{
+  "name": "3d-web-slinger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "esbuild scripts/simulation.mjs --bundle --platform=node --format=esm --outfile=node_modules/.tmp/simulation.mjs && node node_modules/.tmp/simulation.mjs",
+    "test:browser": "node scripts/playtest.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "gsap": "^3.12.7",
+    "maath": "^0.10.8",
+    "three": "^0.174.0",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@types/three": "^0.174.0",
+    "playwright": "^1.65.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}

@@ -1,0 +1,71 @@
+[
+  [
+    ["June", "Kit. What do you hear?"],
+    ["Kit", "Just the wind."],
+    ["June", "Exactly. Every ambulance in Midtown went silent. My brother's in one of them."],
+    ["Kit", "Hang on. That's my dad's distress signal. June, he died eight years ago."],
+    ["June", "Then let's find out who's using it. Sixth Avenue. Four relays."],
+    ["Kit", "All four. I'm on it."]
+  ],
+  [
+    ["Rook", "Two taps for yes. One for no. Remember, kid?"],
+    ["Kit", "Dad?"],
+    ["Rook", "Get off the line, Kit. The city buried eleven people in that tunnel. Tonight they're going to hear their voices."],
+    ["June", "He's using a hospital drone as a transmitter. It's heading east!"],
+    ["Kit", "Don't lose that signal."]
+  ],
+  [
+    ["Vesper", "Careful! That's the last copy of my mother's voice."],
+    ["Kit", "Vesper. Did you know whose drone you stole?"],
+    ["Vesper", "Rook said it was empty."],
+    ["June", "The battery just dropped at Central. My brother needs it for the portable ventilator."],
+    ["Kit", "Clear the west avenue. I'll be there in forty seconds."]
+  ],
+  [
+    ["June", "He squeezed my hand. Twice."],
+    ["Kit", "Two taps for yes."],
+    ["June", "Kit. Why would your dad let you think he was dead?"],
+    ["Kit", "I spent eight years learning to pull people out of wrecks. I never once looked for him."],
+    ["June", "We've got one chance to get the radios back. Hit those last three relays at a hundred an hour."]
+  ],
+  [
+    ["Vesper", "You gave the city its voice back. What about the people it drowned?"],
+    ["Kit", "I was there. Somebody pushed me through the floodgate just before it shut."],
+    ["Vesper", "My mother. I watched her do it. Then your father shut the door."],
+    ["Kit", "Let me hear the tape."],
+    ["Vesper", "You want it? Come and get it."],
+    ["June", "Watch her wings. Jump the pulse, then web her pack."]
+  ],
+  [
+    ["Vesper", "Listen to the end. That's Mum. She says, close the gate. Save the boy."],
+    ["Rook", "I heard her every night. Even after I cut those words off the tape."],
+    ["Kit", "You left me at a funeral. For an empty box."],
+    ["Rook", "I couldn't come home wearing the medal they gave me for it."],
+    ["June", "He's powering up on the east tower. Two pulses this time. Get above him."]
+  ],
+  [
+    ["Rook", "The switch is yours, son. Play the whole tape. Or put me on the air."],
+    ["Kit", "Eleven families waited long enough. Play it, June."],
+    ["Vesper", "That's her laugh. Right before she says his name. I'd forgotten that laugh."],
+    ["Rook", "Do you want me to stay?"],
+    ["Kit", "Two taps, Dad."]
+  ],
+  [
+    ["Nina", "My dog, Pepper, slipped his lead. Little brown guy, blue collar. Can you find him?"],
+    ["Nina", "Pepper! Oh, look at those muddy paws. Thank you."],
+    ["Nina", "I think you've made a friend for life."],
+    ["Dev", "We kept the bakery open all night for the medics. Come by for a roll sometime."],
+    ["Lena", "My mum worked that tunnel. I'm glad somebody finally played the whole tape."],
+    ["Sam", "I saw you go right over that train! How do you even land?"],
+    ["Dev", "Try the rooftops on Sixth. Best view in the city."],
+    ["Lena", "See the woman by the corner? She's looking for her dog."],
+    ["Sam", "I thought that airship was a cloud until it turned around."]
+  ],
+  [
+    ["Kit", "No more hiding. Tell them what you did."],
+    ["Rook", "My name is Elias Vale. The city gave me a medal for saving a boy. The woman who saved him was Mara Chen."],
+    ["Vesper", "Say the rest of their names, Elias. I'll help you."],
+    ["June", "Kit? You still there?"],
+    ["Kit", "Yeah. I'm coming home."]
+  ]
+]

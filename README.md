@@ -1,0 +1,47 @@
+# Skyhook — Borrowed Sky
+
+A desktop WebGL 2 superhero adventure built with Three.js, Rapier and TypeScript. The city is 9 km across. The center stays loaded while the surrounding blocks stream in as Kai moves. Each in-game day lasts eight minutes.
+
+## Play locally
+
+Run `npm ci` on a fresh checkout, then `npm run dev`. Open the local address printed by Vite. Select **Play music** if the browser blocks the opening anthem. **Play story** and **Free roam** both stop the anthem. Click the game to capture the mouse, or hold the right mouse button and drag to look around.
+
+**Play story** resumes the most recent campaign scene on this browser and origin. The save key is `skyhook.story.v1`. A timeout restarts the current scene. At zero health, press Enter or click **Respawn**. Free roam uses the last safe landing in the current session. Reaching the city boundary stops outward movement and keeps mission progress.
+
+**Heroes** shows the four playable free-roam models. Iron Man has a faster glide, Hulk jumps higher and absorbs harder landings, Captain America takes less damage from attacks and collisions, and Black Widow sprints faster. They share the web controls. Press Esc and open Heroes to change in place. Kai and Voltra remain in the story.
+
+The mission list contains ten chapters. After either ending, **Reset story** opens a confirmation. Confirming clears the campaign score, ending and checkpoint, locks chapters 2–10 and starts Late Shift. **Free roam** remains available independently.
+
+Start near Midtown High School and Riverside Park. The minimap marks schools with S, hospitals with + and banks with $. The central district has custom building exteriors, station platforms, public gardens and school buses.
+
+## Movement
+
+| Input | Action |
+| --- | --- |
+| WASD or arrows | Move, steer or pump a swing |
+| F or left mouse | Hold to swing. Aim at an upper window before attaching for a high pull. Release to carry momentum |
+| Shift | Run, reel the line or climb faster |
+| Space | Jump, kick off a wall, or launch from a loaded line. Hold during descent for the wingsuit |
+| Ctrl | Dive. A hard impact costs health |
+| W against a building | Climb. Use A and D to move sideways, S to descend and V to drop |
+| Y | Catch or release a helicopter above you within 145 m |
+| G / X | Lift and throw a vehicle / smash it. Aim at another car before throwing |
+| J | Web shot. Aim at glass or use in combat |
+| T | Talk to nearby residents or call Pepper |
+| C | Call Voltra after Sparks. Seven seconds of charged webs, 24-second cooldown |
+| N / B | Advance weather and time / toggle bloom |
+| Esc / F3 | Pause / show diagnostics |
+
+## Campaign
+
+Mission prompts take priority over ordinary keyboard bindings. W reinforces the helicopter in Late Shift. Q dodges in Sparks and E webs Mirage, temporarily replacing those camera turns. Use the mouse to aim at the amber pulse. F fires blasts during Times Square Swarm, so use left mouse to swing. J targets the fight in Heavy Money, The Mask Slips and Borrowed Sky. C now calls Voltra, V drops from walls, and R lifts rubble in Just Kai.
+
+Hold M on the train and again on the flood bus. Press H before using J against Dreadweight. In Borrowed Sky, break the shield, climb the spire and fight on the roof. The base, climb, and summit have separate checkpoints. Space or Enter skips dialogue. Choose 1 to save the cure or 2 to destroy the archive.
+
+## Authoring and checks
+
+- Edit chapter prompts, starting positions, targets, timers and goals in [missions.json](src/campaign/missions.json). Entries use campaign order.
+- Edit [dialogue.json](src/campaign/dialogue.json) and [residents.json](src/campaign/residents.json). Each line pairs a speaker with fewer than 15 words. Mid-fight captions play during the action.
+- Re-render changed voice lines with `python scripts/voices.py MODEL.onnx VOICES.bin`. To render only the first Kai reply, append `0-intro-1`. Append `city` for residents. The browser uses bundled audio. See [credits](CREDITS.md).
+- Mission rules are in [MissionSystem.ts](src/ui/MissionSystem.ts), scenery in [Incidents.ts](src/campaign/Incidents.ts) and [Locations.ts](src/campaign/Locations.ts), and cinematics in [Story.ts](src/ui/Story.ts).
+- Run `npm test` for simulations and `npm run build` for production. With Vite running and Playwright Chromium installed, use `npm run test:browser -- http://127.0.0.1:5173/` with the actual server port. Screenshots go to `screenshots/skyhook`.

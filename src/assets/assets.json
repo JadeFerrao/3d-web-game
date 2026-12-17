@@ -1,0 +1,3030 @@
+{
+  "credits": "CC0 assets by Kenney (https://kenney.nl)",
+  "packsFound": [
+    "kenney_animated-characters-protagonists",
+    "kenney_car-kit",
+    "kenney_city-kit-commercial_2",
+    "kenney_city-kit-industrial_2",
+    "kenney_city-kit-roads",
+    "kenney_city-kit-suburban_20",
+    "kenney_train-kit"
+  ],
+  "missingSuggestedDownloads": [
+    {
+      "item": "Monster / Large Brute Enemy",
+      "reason": "No monster mesh exists in the current packs (character-large is humanoid).",
+      "suggestion": "Quaternius Ultimate Monsters (CC0) or Kenney Blocky/Modular Monsters"
+    },
+    {
+      "item": "Fire Hydrant & Park Bench",
+      "reason": "City Kit Roads & Suburban lack hydrant.glb and bench.glb.",
+      "suggestion": "Kenney City Kit (Props) or Quaternius Modular Street Props (CC0)"
+    },
+    {
+      "item": "Barrels",
+      "reason": "Industrial pack has detail-tank and shipping-container, no standalone oil barrel.",
+      "suggestion": "Kenney Survival Kit or Kenney Tower Defense / Industrial Props (CC0)"
+    },
+    {
+      "item": "Additional Tree / Bush Variety",
+      "reason": "Suburban pack only has tree-large.glb and tree-small.glb (no autumn tree or bush).",
+      "suggestion": "Kenney Nature Kit (CC0)"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "ambulance",
+      "path": "/kenney_car-kit/Models/GLB format/ambulance.glb",
+      "rawSize": [
+        1.5,
+        1.8,
+        3.25
+      ],
+      "scale": 1.6923,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.538,
+        3.046,
+        5.5
+      ],
+      "category": "heavy"
+    },
+    {
+      "id": "delivery-flat",
+      "path": "/kenney_car-kit/Models/GLB format/delivery-flat.glb",
+      "rawSize": [
+        1.5,
+        1.35,
+        3.25
+      ],
+      "scale": 1.6615,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.492,
+        2.243,
+        5.4
+      ],
+      "category": "heavy"
+    },
+    {
+      "id": "delivery",
+      "path": "/kenney_car-kit/Models/GLB format/delivery.glb",
+      "rawSize": [
+        1.5,
+        1.65,
+        3.25
+      ],
+      "scale": 1.6615,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.492,
+        2.741,
+        5.4
+      ],
+      "category": "heavy"
+    },
+    {
+      "id": "firetruck",
+      "path": "/kenney_car-kit/Models/GLB format/firetruck.glb",
+      "rawSize": [
+        1.5,
+        1.7,
+        3.4
+      ],
+      "scale": 1.8824,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.824,
+        3.2,
+        6.4
+      ],
+      "category": "heavy"
+    },
+    {
+      "id": "garbage-truck",
+      "path": "/kenney_car-kit/Models/GLB format/garbage-truck.glb",
+      "rawSize": [
+        1.6,
+        1.6,
+        3.45
+      ],
+      "scale": 1.8551,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.968,
+        2.968,
+        6.4
+      ],
+      "category": "heavy"
+    },
+    {
+      "id": "hatchback-sports",
+      "path": "/kenney_car-kit/Models/GLB format/hatchback-sports.glb",
+      "rawSize": [
+        1.3,
+        1.1,
+        2.85
+      ],
+      "scale": 1.4737,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        1.916,
+        1.621,
+        4.2
+      ],
+      "category": "civilian"
+    },
+    {
+      "id": "police",
+      "path": "/kenney_car-kit/Models/GLB format/police.glb",
+      "rawSize": [
+        1.5,
+        1.3,
+        3.1
+      ],
+      "scale": 1.4839,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.226,
+        1.929,
+        4.6
+      ],
+      "category": "police"
+    },
+    {
+      "id": "sedan-sports",
+      "path": "/kenney_car-kit/Models/GLB format/sedan-sports.glb",
+      "rawSize": [
+        1.3,
+        1.1,
+        2.55
+      ],
+      "scale": 1.7647,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.294,
+        1.941,
+        4.5
+      ],
+      "category": "civilian"
+    },
+    {
+      "id": "sedan",
+      "path": "/kenney_car-kit/Models/GLB format/sedan.glb",
+      "rawSize": [
+        1.5,
+        1.3,
+        2.55
+      ],
+      "scale": 1.7255,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.588,
+        2.243,
+        4.4
+      ],
+      "category": "civilian"
+    },
+    {
+      "id": "suv-luxury",
+      "path": "/kenney_car-kit/Models/GLB format/suv-luxury.glb",
+      "rawSize": [
+        1.5,
+        1.3,
+        2.85
+      ],
+      "scale": 1.6842,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.526,
+        2.189,
+        4.8
+      ],
+      "category": "civilian"
+    },
+    {
+      "id": "suv",
+      "path": "/kenney_car-kit/Models/GLB format/suv.glb",
+      "rawSize": [
+        1.5,
+        1.3,
+        2.7
+      ],
+      "scale": 1.7407,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.611,
+        2.263,
+        4.7
+      ],
+      "category": "civilian"
+    },
+    {
+      "id": "taxi",
+      "path": "/kenney_car-kit/Models/GLB format/taxi.glb",
+      "rawSize": [
+        1.5,
+        1.5,
+        2.75
+      ],
+      "scale": 1.6364,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.455,
+        2.455,
+        4.5
+      ],
+      "category": "taxi"
+    },
+    {
+      "id": "truck-flat",
+      "path": "/kenney_car-kit/Models/GLB format/truck-flat.glb",
+      "rawSize": [
+        1.5,
+        1.3,
+        2.7451
+      ],
+      "scale": 1.8943,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.841,
+        2.463,
+        5.2
+      ],
+      "category": "heavy"
+    },
+    {
+      "id": "truck",
+      "path": "/kenney_car-kit/Models/GLB format/truck.glb",
+      "rawSize": [
+        1.5,
+        1.3,
+        2.95
+      ],
+      "scale": 1.7627,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.644,
+        2.292,
+        5.2
+      ],
+      "category": "heavy"
+    },
+    {
+      "id": "van",
+      "path": "/kenney_car-kit/Models/GLB format/van.glb",
+      "rawSize": [
+        1.5,
+        1.35,
+        2.75
+      ],
+      "scale": 1.7455,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.618,
+        2.356,
+        4.8
+      ],
+      "category": "civilian"
+    }
+  ],
+  "buildings": {
+    "small": [
+      {
+        "id": "building-c",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-c.glb",
+        "rawSize": [
+          0.8836,
+          0.893,
+          1.09
+        ],
+        "scale": 20.1835,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          17.834,
+          18.024,
+          22
+        ]
+      },
+      {
+        "id": "building-e",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-e.glb",
+        "rawSize": [
+          1.64,
+          0.893,
+          1.0079
+        ],
+        "scale": 13.4146,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          22,
+          11.979,
+          13.521
+        ]
+      },
+      {
+        "id": "building-type-a",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-a.glb",
+        "rawSize": [
+          1.3,
+          0.8335,
+          1.0281
+        ],
+        "scale": 12.3077,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          10.258,
+          12.654
+        ]
+      },
+      {
+        "id": "building-type-b",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-b.glb",
+        "rawSize": [
+          1.828,
+          1.1375,
+          1.14
+        ],
+        "scale": 8.7527,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          9.956,
+          9.978
+        ]
+      },
+      {
+        "id": "building-type-c",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-c.glb",
+        "rawSize": [
+          1.2864,
+          1.0335,
+          1.0281
+        ],
+        "scale": 12.4378,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          12.854,
+          12.787
+        ]
+      },
+      {
+        "id": "building-type-d",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-d.glb",
+        "rawSize": [
+          1.7564,
+          1.2375,
+          1.028
+        ],
+        "scale": 9.1095,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          11.273,
+          9.365
+        ]
+      },
+      {
+        "id": "building-type-e",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-e.glb",
+        "rawSize": [
+          1.3,
+          1.1375,
+          1.028
+        ],
+        "scale": 12.3077,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          14,
+          12.652
+        ]
+      },
+      {
+        "id": "building-type-f",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-f.glb",
+        "rawSize": [
+          1.428,
+          1.1375,
+          1.4059
+        ],
+        "scale": 11.2045,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          12.745,
+          15.752
+        ]
+      },
+      {
+        "id": "building-type-g",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-g.glb",
+        "rawSize": [
+          1.45,
+          0.7682,
+          1.178
+        ],
+        "scale": 11.0345,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          8.477,
+          12.999
+        ]
+      },
+      {
+        "id": "building-type-h",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-h.glb",
+        "rawSize": [
+          1.3,
+          0.7375,
+          0.916
+        ],
+        "scale": 12.3077,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          9.077,
+          11.274
+        ]
+      },
+      {
+        "id": "building-type-i",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-i.glb",
+        "rawSize": [
+          1.2864,
+          0.7375,
+          1.028
+        ],
+        "scale": 12.4378,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          9.173,
+          12.786
+        ]
+      },
+      {
+        "id": "building-type-j",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-j.glb",
+        "rawSize": [
+          1.37,
+          1.0375,
+          0.916
+        ],
+        "scale": 11.6788,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          12.117,
+          10.698
+        ]
+      },
+      {
+        "id": "building-type-k",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-k.glb",
+        "rawSize": [
+          0.9209,
+          1.1496,
+          1.02
+        ],
+        "scale": 15.6863,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          14.446,
+          18.033,
+          16
+        ]
+      },
+      {
+        "id": "building-type-l",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-l.glb",
+        "rawSize": [
+          1.0336,
+          1.0492,
+          1.02
+        ],
+        "scale": 15.4799,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          16.242,
+          15.789
+        ]
+      },
+      {
+        "id": "building-type-m",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-m.glb",
+        "rawSize": [
+          1.428,
+          0.7375,
+          1.428
+        ],
+        "scale": 11.2045,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          8.263,
+          16
+        ]
+      },
+      {
+        "id": "building-type-n",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-n.glb",
+        "rawSize": [
+          1.7843,
+          1.1375,
+          1.3779
+        ],
+        "scale": 8.9671,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          10.2,
+          12.356
+        ]
+      },
+      {
+        "id": "building-type-o",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-o.glb",
+        "rawSize": [
+          1.27,
+          1.1375,
+          1.028
+        ],
+        "scale": 12.5984,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          14.331,
+          12.951
+        ]
+      },
+      {
+        "id": "building-type-p",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-p.glb",
+        "rawSize": [
+          1.24,
+          0.918,
+          0.99
+        ],
+        "scale": 12.9032,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          11.845,
+          12.774
+        ]
+      },
+      {
+        "id": "building-type-q",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-q.glb",
+        "rawSize": [
+          1.24,
+          0.918,
+          0.8856
+        ],
+        "scale": 12.9032,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          11.845,
+          11.427
+        ]
+      },
+      {
+        "id": "building-type-r",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-r.glb",
+        "rawSize": [
+          1.028,
+          1.1411,
+          1.02
+        ],
+        "scale": 15.5642,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          17.76,
+          15.875
+        ]
+      },
+      {
+        "id": "building-type-s",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-s.glb",
+        "rawSize": [
+          1.406,
+          1.1375,
+          1.0864
+        ],
+        "scale": 11.3798,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          12.945,
+          12.363
+        ]
+      },
+      {
+        "id": "building-type-t",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-t.glb",
+        "rawSize": [
+          1.3136,
+          1.1563,
+          1.4064
+        ],
+        "scale": 11.3766,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          14.944,
+          13.155,
+          16
+        ]
+      },
+      {
+        "id": "building-type-u",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/building-type-u.glb",
+        "rawSize": [
+          1.428,
+          1.1375,
+          1.0869
+        ],
+        "scale": 11.2045,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16,
+          12.745,
+          12.178
+        ]
+      }
+    ],
+    "medium": [
+      {
+        "id": "building-a",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-a.glb",
+        "rawSize": [
+          0.8836,
+          1.293,
+          0.94
+        ],
+        "scale": 23.4043,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          20.68,
+          30.262,
+          22
+        ]
+      },
+      {
+        "id": "building-b",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-b.glb",
+        "rawSize": [
+          0.97,
+          1.293,
+          0.94
+        ],
+        "scale": 22.6804,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          22,
+          29.326,
+          21.32
+        ]
+      },
+      {
+        "id": "building-d",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-d.glb",
+        "rawSize": [
+          0.84,
+          1.293,
+          0.9
+        ],
+        "scale": 24.4444,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          20.533,
+          31.607,
+          22
+        ]
+      },
+      {
+        "id": "building-f",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-f.glb",
+        "rawSize": [
+          0.84,
+          1.693,
+          1.03
+        ],
+        "scale": 21.3592,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          17.942,
+          36.161,
+          22
+        ]
+      },
+      {
+        "id": "building-g",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-g.glb",
+        "rawSize": [
+          0.97,
+          1.693,
+          0.922
+        ],
+        "scale": 22.6804,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          22,
+          38.398,
+          20.911
+        ]
+      },
+      {
+        "id": "building-h",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-h.glb",
+        "rawSize": [
+          0.8836,
+          1.293,
+          1.0079
+        ],
+        "scale": 21.8276,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          19.287,
+          28.223,
+          22
+        ]
+      },
+      {
+        "id": "building-i",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-i.glb",
+        "rawSize": [
+          1.24,
+          1.68,
+          1.302
+        ],
+        "scale": 16.8971,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          20.952,
+          28.387,
+          22
+        ]
+      },
+      {
+        "id": "building-j",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-j.glb",
+        "rawSize": [
+          2.0836,
+          1.693,
+          1.34
+        ],
+        "scale": 10.5586,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          22,
+          17.876,
+          14.149
+        ]
+      },
+      {
+        "id": "building-k",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-k.glb",
+        "rawSize": [
+          2.0836,
+          1.47,
+          0.942
+        ],
+        "scale": 10.5586,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          22,
+          15.521,
+          9.946
+        ]
+      },
+      {
+        "id": "building-l",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-l.glb",
+        "rawSize": [
+          1.37,
+          2.27,
+          1.402
+        ],
+        "scale": 15.6919,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          21.498,
+          35.621,
+          22
+        ]
+      },
+      {
+        "id": "building-m",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-m.glb",
+        "rawSize": [
+          1.24,
+          3.15,
+          1.242
+        ],
+        "scale": 17.7134,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          21.965,
+          55.797,
+          22
+        ]
+      },
+      {
+        "id": "building-n",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-n.glb",
+        "rawSize": [
+          2.32,
+          2.48,
+          1.82
+        ],
+        "scale": 9.4828,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          22,
+          23.517,
+          17.259
+        ]
+      },
+      {
+        "id": "building-a",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-a.glb",
+        "rawSize": [
+          2.0836,
+          1.47,
+          1.242
+        ],
+        "scale": 11.5185,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          16.932,
+          14.306
+        ]
+      },
+      {
+        "id": "building-b",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-b.glb",
+        "rawSize": [
+          2.0836,
+          1.47,
+          1.262
+        ],
+        "scale": 11.5185,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          16.932,
+          14.536
+        ]
+      },
+      {
+        "id": "building-c",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-c.glb",
+        "rawSize": [
+          1.8759,
+          1.25,
+          2.108
+        ],
+        "scale": 11.3852,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          21.357,
+          14.231,
+          24
+        ]
+      },
+      {
+        "id": "building-d",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-d.glb",
+        "rawSize": [
+          0.8836,
+          1.4146,
+          1.42
+        ],
+        "scale": 16.9014,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          14.934,
+          23.909,
+          24
+        ]
+      },
+      {
+        "id": "building-e",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-e.glb",
+        "rawSize": [
+          1.6836,
+          1.65,
+          1.29
+        ],
+        "scale": 14.2552,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          23.521,
+          18.389
+        ]
+      },
+      {
+        "id": "building-f",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-f.glb",
+        "rawSize": [
+          1.79,
+          1.925,
+          1.28
+        ],
+        "scale": 13.4078,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          25.81,
+          17.162
+        ]
+      },
+      {
+        "id": "building-g",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-g.glb",
+        "rawSize": [
+          1.6781,
+          1.28,
+          1.2836
+        ],
+        "scale": 14.3019,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          18.306,
+          18.358
+        ]
+      },
+      {
+        "id": "building-h",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-h.glb",
+        "rawSize": [
+          1.3217,
+          0.7335,
+          1.31
+        ],
+        "scale": 18.1584,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          13.319,
+          23.788
+        ]
+      },
+      {
+        "id": "building-i",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-i.glb",
+        "rawSize": [
+          1.0281,
+          0.7335,
+          1.3
+        ],
+        "scale": 18.4615,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          18.98,
+          13.542,
+          24
+        ]
+      },
+      {
+        "id": "building-j",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-j.glb",
+        "rawSize": [
+          1.0266,
+          0.8611,
+          1.3
+        ],
+        "scale": 18.4615,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          18.953,
+          15.897,
+          24
+        ]
+      },
+      {
+        "id": "building-k",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-k.glb",
+        "rawSize": [
+          1.3029,
+          0.7727,
+          0.9136
+        ],
+        "scale": 18.4204,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          14.233,
+          16.829
+        ]
+      },
+      {
+        "id": "building-l",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-l.glb",
+        "rawSize": [
+          2.0836,
+          1.925,
+          1.87
+        ],
+        "scale": 11.5185,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          22.173,
+          21.54
+        ]
+      },
+      {
+        "id": "building-m",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-m.glb",
+        "rawSize": [
+          1.3163,
+          1.519,
+          1.7
+        ],
+        "scale": 14.1176,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          18.583,
+          21.445,
+          24
+        ]
+      },
+      {
+        "id": "building-n",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-n.glb",
+        "rawSize": [
+          0.9766,
+          1.9046,
+          1.42
+        ],
+        "scale": 16.9014,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          16.506,
+          32.19,
+          24
+        ]
+      },
+      {
+        "id": "building-o",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-o.glb",
+        "rawSize": [
+          0.8836,
+          0.918,
+          1.24
+        ],
+        "scale": 19.3548,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          17.102,
+          17.768,
+          24
+        ]
+      },
+      {
+        "id": "building-p",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-p.glb",
+        "rawSize": [
+          1.6836,
+          0.7146,
+          0.992
+        ],
+        "scale": 14.2552,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          10.187,
+          14.141
+        ]
+      },
+      {
+        "id": "building-q",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-q.glb",
+        "rawSize": [
+          2.14,
+          0.88,
+          1.7699
+        ],
+        "scale": 11.215,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          9.869,
+          19.849
+        ]
+      },
+      {
+        "id": "building-r",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-r.glb",
+        "rawSize": [
+          2.4836,
+          1.393,
+          1.272
+        ],
+        "scale": 9.6634,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          13.461,
+          12.292
+        ]
+      },
+      {
+        "id": "building-s",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-s.glb",
+        "rawSize": [
+          2.12,
+          0.8368,
+          0.9163
+        ],
+        "scale": 11.3208,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          9.473,
+          10.373
+        ]
+      },
+      {
+        "id": "building-t",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/building-t.glb",
+        "rawSize": [
+          1.7217,
+          1.0146,
+          1.39
+        ],
+        "scale": 13.9397,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24,
+          14.143,
+          19.376
+        ]
+      }
+    ],
+    "skyscraper": [
+      {
+        "id": "building-skyscraper-a",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-skyscraper-a.glb",
+        "rawSize": [
+          1.36,
+          2.88,
+          1.36
+        ],
+        "scale": 19.8529,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          27,
+          57.176,
+          27
+        ]
+      },
+      {
+        "id": "building-skyscraper-b",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-skyscraper-b.glb",
+        "rawSize": [
+          1.36,
+          4.48,
+          1.36
+        ],
+        "scale": 19.8529,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          27,
+          88.941,
+          27
+        ]
+      },
+      {
+        "id": "building-skyscraper-c",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-skyscraper-c.glb",
+        "rawSize": [
+          1.28,
+          4.08,
+          1.3879
+        ],
+        "scale": 19.4539,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24.901,
+          79.372,
+          27
+        ]
+      },
+      {
+        "id": "building-skyscraper-d",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-skyscraper-d.glb",
+        "rawSize": [
+          1.28,
+          5.47,
+          1.3879
+        ],
+        "scale": 19.4539,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          24.901,
+          106.413,
+          27
+        ]
+      },
+      {
+        "id": "building-skyscraper-e",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/building-skyscraper-e.glb",
+        "rawSize": [
+          1.295,
+          4.08,
+          1.242
+        ],
+        "scale": 20.8494,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          27,
+          85.066,
+          25.895
+        ]
+      }
+    ]
+  },
+  "roads": [
+    {
+      "id": "road-bend-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-bend-barrier.glb",
+      "rawSize": [
+        1,
+        0.08,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        18
+      ]
+    },
+    {
+      "id": "road-bend-sidewalk",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-bend-sidewalk.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-bend-square-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-bend-square-barrier.glb",
+      "rawSize": [
+        1,
+        0.08,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        18
+      ]
+    },
+    {
+      "id": "road-bend-square",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-bend-square.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-bend",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-bend.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-bridge",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-bridge.glb",
+      "rawSize": [
+        1,
+        0.52,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        9.36,
+        18
+      ]
+    },
+    {
+      "id": "road-crossing",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-crossing.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-crossroad-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-crossroad-barrier.glb",
+      "rawSize": [
+        1,
+        0.08,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        18
+      ]
+    },
+    {
+      "id": "road-crossroad-line",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-crossroad-line.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-crossroad-path",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-crossroad-path.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-crossroad",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-crossroad.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-curve-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-curve-barrier.glb",
+      "rawSize": [
+        2,
+        0.08,
+        2
+      ],
+      "scale": 9,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.72,
+        18
+      ]
+    },
+    {
+      "id": "road-curve-intersection-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-curve-intersection-barrier.glb",
+      "rawSize": [
+        2,
+        0.08,
+        2
+      ],
+      "scale": 9,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.72,
+        18
+      ]
+    },
+    {
+      "id": "road-curve-intersection",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-curve-intersection.glb",
+      "rawSize": [
+        2,
+        0.02,
+        2
+      ],
+      "scale": 9,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.18,
+        18
+      ]
+    },
+    {
+      "id": "road-curve-pavement",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-curve-pavement.glb",
+      "rawSize": [
+        2,
+        0.02,
+        2
+      ],
+      "scale": 9,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.18,
+        18
+      ]
+    },
+    {
+      "id": "road-curve",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-curve.glb",
+      "rawSize": [
+        2,
+        0.02,
+        2
+      ],
+      "scale": 9,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.18,
+        18
+      ]
+    },
+    {
+      "id": "road-driveway-double-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-driveway-double-barrier.glb",
+      "rawSize": [
+        1,
+        0.08,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        18
+      ]
+    },
+    {
+      "id": "road-driveway-double",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-driveway-double.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-driveway-single-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-driveway-single-barrier.glb",
+      "rawSize": [
+        1,
+        0.08,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        18
+      ]
+    },
+    {
+      "id": "road-driveway-single",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-driveway-single.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-end-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-end-barrier.glb",
+      "rawSize": [
+        1,
+        0.08,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        18
+      ]
+    },
+    {
+      "id": "road-end-round-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-end-round-barrier.glb",
+      "rawSize": [
+        1,
+        0.08,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        18
+      ]
+    },
+    {
+      "id": "road-end-round",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-end-round.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-end",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-end.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-intersection-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-intersection-barrier.glb",
+      "rawSize": [
+        1,
+        0.08,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        18
+      ]
+    },
+    {
+      "id": "road-intersection-line",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-intersection-line.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-intersection-path",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-intersection-path.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-intersection",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-intersection.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-roundabout-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-roundabout-barrier.glb",
+      "rawSize": [
+        3,
+        0.08,
+        3
+      ],
+      "scale": 6,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.48,
+        18
+      ]
+    },
+    {
+      "id": "road-roundabout",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-roundabout.glb",
+      "rawSize": [
+        3,
+        0.02,
+        3
+      ],
+      "scale": 6,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.12,
+        18
+      ]
+    },
+    {
+      "id": "road-side-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-side-barrier.glb",
+      "rawSize": [
+        1.31,
+        0.08,
+        1
+      ],
+      "scale": 13.7405,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.099,
+        13.741
+      ]
+    },
+    {
+      "id": "road-side-entry-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-side-entry-barrier.glb",
+      "rawSize": [
+        1.31,
+        0.08,
+        1
+      ],
+      "scale": 13.7405,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.099,
+        13.741
+      ]
+    },
+    {
+      "id": "road-side-entry",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-side-entry.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1.31
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        23.58
+      ]
+    },
+    {
+      "id": "road-side-exit-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-side-exit-barrier.glb",
+      "rawSize": [
+        1.31,
+        0.08,
+        1
+      ],
+      "scale": 13.7405,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.099,
+        13.741
+      ]
+    },
+    {
+      "id": "road-side-exit",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-side-exit.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1.31
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        23.58
+      ]
+    },
+    {
+      "id": "road-side",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-side.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1.31
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        23.58
+      ]
+    },
+    {
+      "id": "road-slant-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-slant-barrier.glb",
+      "rawSize": [
+        1,
+        0.33,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        5.94,
+        18
+      ]
+    },
+    {
+      "id": "road-slant-curve-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-slant-curve-barrier.glb",
+      "rawSize": [
+        2,
+        0.58,
+        1
+      ],
+      "scale": 9,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        5.22,
+        9
+      ]
+    },
+    {
+      "id": "road-slant-curve",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-slant-curve.glb",
+      "rawSize": [
+        2,
+        0.52,
+        1
+      ],
+      "scale": 9,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        4.68,
+        9
+      ]
+    },
+    {
+      "id": "road-slant-flat-curve",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-slant-flat-curve.glb",
+      "rawSize": [
+        2,
+        0.52,
+        1
+      ],
+      "scale": 9,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        4.68,
+        9
+      ]
+    },
+    {
+      "id": "road-slant-flat-high",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-slant-flat-high.glb",
+      "rawSize": [
+        1,
+        0.52,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        9.36,
+        18
+      ]
+    },
+    {
+      "id": "road-slant-flat",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-slant-flat.glb",
+      "rawSize": [
+        1,
+        0.27,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        4.86,
+        18
+      ]
+    },
+    {
+      "id": "road-slant-high-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-slant-high-barrier.glb",
+      "rawSize": [
+        1,
+        0.58,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        10.44,
+        18
+      ]
+    },
+    {
+      "id": "road-slant-high",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-slant-high.glb",
+      "rawSize": [
+        1,
+        0.52,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        9.36,
+        18
+      ]
+    },
+    {
+      "id": "road-slant",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-slant.glb",
+      "rawSize": [
+        1,
+        0.27,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        4.86,
+        18
+      ]
+    },
+    {
+      "id": "road-split-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-split-barrier.glb",
+      "rawSize": [
+        1,
+        0.08,
+        2
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        36
+      ]
+    },
+    {
+      "id": "road-split",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-split.glb",
+      "rawSize": [
+        1,
+        0.02,
+        2
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        36
+      ]
+    },
+    {
+      "id": "road-square-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-square-barrier.glb",
+      "rawSize": [
+        1,
+        0.08,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        18
+      ]
+    },
+    {
+      "id": "road-square",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-square.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "road-straight-barrier-end",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-straight-barrier-end.glb",
+      "rawSize": [
+        1,
+        0.08,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        18
+      ]
+    },
+    {
+      "id": "road-straight-barrier-half",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-straight-barrier-half.glb",
+      "rawSize": [
+        1,
+        0.08,
+        0.5
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        9
+      ]
+    },
+    {
+      "id": "road-straight-barrier",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-straight-barrier.glb",
+      "rawSize": [
+        1,
+        0.08,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        1.44,
+        18
+      ]
+    },
+    {
+      "id": "road-straight-half",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-straight-half.glb",
+      "rawSize": [
+        0.5,
+        0.02,
+        1
+      ],
+      "scale": 36,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.72,
+        36
+      ]
+    },
+    {
+      "id": "road-straight",
+      "path": "/kenney_city-kit-roads/Models/GLB format/road-straight.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    },
+    {
+      "id": "tile-high",
+      "path": "/kenney_city-kit-roads/Models/GLB format/tile-high.glb",
+      "rawSize": [
+        1,
+        0.25,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        4.5,
+        18
+      ]
+    },
+    {
+      "id": "tile-low",
+      "path": "/kenney_city-kit-roads/Models/GLB format/tile-low.glb",
+      "rawSize": [
+        1,
+        0.02,
+        1
+      ],
+      "scale": 18,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        18,
+        0.36,
+        18
+      ]
+    }
+  ],
+  "props": {
+    "lamps": [
+      {
+        "id": "light-curved-cross",
+        "path": "/kenney_city-kit-roads/Models/GLB format/light-curved-cross.glb",
+        "rawSize": [
+          0.4,
+          0.675,
+          0.4
+        ],
+        "scale": 8.8889,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          3.556,
+          6,
+          3.556
+        ]
+      },
+      {
+        "id": "light-curved-double",
+        "path": "/kenney_city-kit-roads/Models/GLB format/light-curved-double.glb",
+        "rawSize": [
+          0.05,
+          0.675,
+          0.4
+        ],
+        "scale": 8.8889,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.444,
+          6,
+          3.556
+        ]
+      },
+      {
+        "id": "light-curved",
+        "path": "/kenney_city-kit-roads/Models/GLB format/light-curved.glb",
+        "rawSize": [
+          0.05,
+          0.675,
+          0.225
+        ],
+        "scale": 8.8889,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.444,
+          6,
+          2
+        ]
+      },
+      {
+        "id": "light-square-cross",
+        "path": "/kenney_city-kit-roads/Models/GLB format/light-square-cross.glb",
+        "rawSize": [
+          0.425,
+          0.6,
+          0.425
+        ],
+        "scale": 10,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          4.25,
+          6,
+          4.25
+        ]
+      },
+      {
+        "id": "light-square-double",
+        "path": "/kenney_city-kit-roads/Models/GLB format/light-square-double.glb",
+        "rawSize": [
+          0.05,
+          0.6,
+          0.425
+        ],
+        "scale": 10,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.5,
+          6,
+          4.25
+        ]
+      },
+      {
+        "id": "light-square",
+        "path": "/kenney_city-kit-roads/Models/GLB format/light-square.glb",
+        "rawSize": [
+          0.05,
+          0.6,
+          0.2375
+        ],
+        "scale": 10,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.5,
+          6,
+          2.375
+        ]
+      },
+      {
+        "id": "traffic-light-hanging",
+        "path": "/kenney_city-kit-roads/Models/GLB format/traffic-light-hanging.glb",
+        "rawSize": [
+          0.1176,
+          0.5091,
+          0.295
+        ],
+        "scale": 11.7855,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          1.386,
+          6,
+          3.477
+        ]
+      },
+      {
+        "id": "traffic-light",
+        "path": "/kenney_city-kit-roads/Models/GLB format/traffic-light.glb",
+        "rawSize": [
+          0.1176,
+          0.515,
+          0.09
+        ],
+        "scale": 11.6505,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          1.37,
+          6,
+          1.049
+        ]
+      }
+    ],
+    "street": [
+      {
+        "id": "box",
+        "path": "/kenney_car-kit/Models/GLB format/box.glb",
+        "rawSize": [
+          0.715,
+          0.715,
+          0.715
+        ],
+        "scale": 1.2587,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "cone-flat",
+        "path": "/kenney_car-kit/Models/GLB format/cone-flat.glb",
+        "rawSize": [
+          0.4762,
+          0.281,
+          0.4762
+        ],
+        "scale": 2.669,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          1.271,
+          0.75,
+          1.271
+        ]
+      },
+      {
+        "id": "cone",
+        "path": "/kenney_car-kit/Models/GLB format/cone.glb",
+        "rawSize": [
+          0.4762,
+          0.5952,
+          0.4762
+        ],
+        "scale": 1.2601,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.6,
+          0.75,
+          0.6
+        ]
+      },
+      {
+        "id": "detail-awning-wide",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/detail-awning-wide.glb",
+        "rawSize": [
+          0.8,
+          0.4,
+          0.1479
+        ],
+        "scale": 6,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          4.8,
+          2.4,
+          0.887
+        ]
+      },
+      {
+        "id": "detail-awning",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/detail-awning.glb",
+        "rawSize": [
+          0.4,
+          0.4,
+          0.1479
+        ],
+        "scale": 6,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          2.4,
+          2.4,
+          0.887
+        ]
+      },
+      {
+        "id": "detail-overhang-wide",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/detail-overhang-wide.glb",
+        "rawSize": [
+          1,
+          0.4,
+          0.2
+        ],
+        "scale": 6,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          6,
+          2.4,
+          1.2
+        ]
+      },
+      {
+        "id": "detail-overhang",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/detail-overhang.glb",
+        "rawSize": [
+          0.5,
+          0.4,
+          0.2
+        ],
+        "scale": 6,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          3,
+          2.4,
+          1.2
+        ]
+      },
+      {
+        "id": "detail-parasol-a",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/detail-parasol-a.glb",
+        "rawSize": [
+          0.3464,
+          0.45,
+          0.4
+        ],
+        "scale": 5.3333,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          1.847,
+          2.4,
+          2.133
+        ]
+      },
+      {
+        "id": "detail-parasol-b",
+        "path": "/kenney_city-kit-commercial_2/Models/GLB format/detail-parasol-b.glb",
+        "rawSize": [
+          0.3464,
+          0.45,
+          0.4
+        ],
+        "scale": 5.3333,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          1.847,
+          2.4,
+          2.133
+        ]
+      },
+      {
+        "id": "construction-barrier",
+        "path": "/kenney_city-kit-roads/Models/GLB format/construction-barrier.glb",
+        "rawSize": [
+          0.1355,
+          0.13,
+          0.225
+        ],
+        "scale": 16.9231,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          2.293,
+          2.2,
+          3.808
+        ]
+      },
+      {
+        "id": "construction-cone",
+        "path": "/kenney_city-kit-roads/Models/GLB format/construction-cone.glb",
+        "rawSize": [
+          0.075,
+          0.0938,
+          0.075
+        ],
+        "scale": 7.9957,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.6,
+          0.75,
+          0.6
+        ]
+      },
+      {
+        "id": "construction-fence",
+        "path": "/kenney_city-kit-roads/Models/GLB format/construction-fence.glb",
+        "rawSize": [
+          0.075,
+          0.1787,
+          0.375
+        ],
+        "scale": 12.3111,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.923,
+          2.2,
+          4.617
+        ]
+      },
+      {
+        "id": "construction-light",
+        "path": "/kenney_city-kit-roads/Models/GLB format/construction-light.glb",
+        "rawSize": [
+          0.075,
+          0.2337,
+          0.075
+        ],
+        "scale": 9.4138,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.706,
+          2.2,
+          0.706
+        ]
+      },
+      {
+        "id": "dumpster",
+        "path": "/kenney_city-kit-roads/Models/GLB format/dumpster.glb",
+        "rawSize": [
+          0.275,
+          0.2094,
+          0.37
+        ],
+        "scale": 6.6858,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          1.839,
+          1.4,
+          2.474
+        ]
+      },
+      {
+        "id": "road-sign-stop",
+        "path": "/kenney_city-kit-roads/Models/GLB format/road-sign-stop.glb",
+        "rawSize": [
+          0.0775,
+          0.4941,
+          0.1382
+        ],
+        "scale": 4.4525,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.345,
+          2.2,
+          0.615
+        ]
+      },
+      {
+        "id": "road-sign-street",
+        "path": "/kenney_city-kit-roads/Models/GLB format/road-sign-street.glb",
+        "rawSize": [
+          0.1963,
+          0.475,
+          0.1962
+        ],
+        "scale": 4.6316,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.909,
+          2.2,
+          0.909
+        ]
+      },
+      {
+        "id": "road-sign-warning",
+        "path": "/kenney_city-kit-roads/Models/GLB format/road-sign-warning.glb",
+        "rawSize": [
+          0.0773,
+          0.4986,
+          0.1472
+        ],
+        "scale": 4.4124,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.341,
+          2.2,
+          0.65
+        ]
+      },
+      {
+        "id": "sign-highway",
+        "path": "/kenney_city-kit-roads/Models/GLB format/sign-highway.glb",
+        "rawSize": [
+          0.1324,
+          0.7074,
+          1
+        ],
+        "scale": 9.1886,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          1.217,
+          6.5,
+          9.189
+        ]
+      },
+      {
+        "id": "planter",
+        "path": "/kenney_city-kit-suburban_20/Models/GLB format/planter.glb",
+        "rawSize": [
+          0.4,
+          0.1771,
+          0.3
+        ],
+        "scale": 6,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          2.4,
+          1.063,
+          1.8
+        ]
+      }
+    ],
+    "rooftop": [
+      {
+        "id": "chimney-basic",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/chimney-basic.glb",
+        "rawSize": [
+          0.2,
+          1,
+          0.2
+        ],
+        "scale": 2.6,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.52,
+          2.6,
+          0.52
+        ]
+      },
+      {
+        "id": "chimney-large",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/chimney-large.glb",
+        "rawSize": [
+          1.08,
+          1.7,
+          1.08
+        ],
+        "scale": 1.5294,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          1.652,
+          2.6,
+          1.652
+        ]
+      },
+      {
+        "id": "chimney-medium",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/chimney-medium.glb",
+        "rawSize": [
+          0.45,
+          1.925,
+          0.45
+        ],
+        "scale": 1.3506,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          0.608,
+          2.6,
+          0.608
+        ]
+      },
+      {
+        "id": "chimney-small",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/chimney-small.glb",
+        "rawSize": [
+          0.3,
+          0.75,
+          0.3
+        ],
+        "scale": 3.4667,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          1.04,
+          2.6,
+          1.04
+        ]
+      },
+      {
+        "id": "detail-tank-large",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/detail-tank-large.glb",
+        "rawSize": [
+          1.5084,
+          0.9616,
+          1.6484
+        ],
+        "scale": 2.7038,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          4.078,
+          2.6,
+          4.457
+        ]
+      },
+      {
+        "id": "detail-tank",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/detail-tank.glb",
+        "rawSize": [
+          0.848,
+          0.4153,
+          0.5153
+        ],
+        "scale": 6.2605,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          5.309,
+          2.6,
+          3.226
+        ]
+      },
+      {
+        "id": "solar-panel-flat",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/solar-panel-flat.glb",
+        "rawSize": [
+          0.4182,
+          0.0615,
+          0.7134
+        ],
+        "scale": 42.2764,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          17.68,
+          2.6,
+          30.16
+        ]
+      },
+      {
+        "id": "solar-panel-landscape-group",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/solar-panel-landscape-group.glb",
+        "rawSize": [
+          1.5134,
+          0.2624,
+          0.8951
+        ],
+        "scale": 9.9085,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          14.996,
+          2.6,
+          8.869
+        ]
+      },
+      {
+        "id": "solar-panel-landscape",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/solar-panel-landscape.glb",
+        "rawSize": [
+          0.7134,
+          0.2624,
+          0.3951
+        ],
+        "scale": 9.9085,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          7.069,
+          2.6,
+          3.915
+        ]
+      },
+      {
+        "id": "solar-panel-portrait-group",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/solar-panel-portrait-group.glb",
+        "rawSize": [
+          0.9182,
+          0.41,
+          1.2486
+        ],
+        "scale": 6.3415,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          5.823,
+          2.6,
+          7.918
+        ]
+      },
+      {
+        "id": "solar-panel-portrait",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/solar-panel-portrait.glb",
+        "rawSize": [
+          0.4182,
+          0.41,
+          0.6486
+        ],
+        "scale": 6.3415,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          2.652,
+          2.6,
+          4.113
+        ]
+      },
+      {
+        "id": "water-tower",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/water-tower.glb",
+        "rawSize": [
+          0.8522,
+          2.1417,
+          0.8318
+        ],
+        "scale": 2.428,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          2.069,
+          5.2,
+          2.02
+        ]
+      }
+    ],
+    "containers": [
+      {
+        "id": "shipping-container-a",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/shipping-container-a.glb",
+        "rawSize": [
+          0.3726,
+          0.3481,
+          0.8226
+        ],
+        "scale": 7.2939,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          2.718,
+          2.539,
+          6
+        ]
+      },
+      {
+        "id": "shipping-container-b",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/shipping-container-b.glb",
+        "rawSize": [
+          0.3726,
+          0.3481,
+          0.8226
+        ],
+        "scale": 7.2939,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          2.718,
+          2.539,
+          6
+        ]
+      },
+      {
+        "id": "shipping-container-c",
+        "path": "/kenney_city-kit-industrial_2/Models/GLB format/shipping-container-c.glb",
+        "rawSize": [
+          0.3726,
+          0.3481,
+          0.8226
+        ],
+        "scale": 7.2939,
+        "pivotOffsetY": 0,
+        "normalizedSize": [
+          2.718,
+          2.539,
+          6
+        ]
+      }
+    ]
+  },
+  "trees": [
+    {
+      "id": "tree-large",
+      "path": "/kenney_city-kit-suburban_20/Models/GLB format/tree-large.glb",
+      "rawSize": [
+        0.2104,
+        0.767,
+        0.243
+      ],
+      "scale": 9.9087,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.085,
+        7.6,
+        2.408
+      ]
+    },
+    {
+      "id": "tree-small",
+      "path": "/kenney_city-kit-suburban_20/Models/GLB format/tree-small.glb",
+      "rawSize": [
+        0.2104,
+        0.567,
+        0.243
+      ],
+      "scale": 9.5238,
+      "pivotOffsetY": 0,
+      "normalizedSize": [
+        2.004,
+        5.4,
+        2.314
+      ]
+    }
+  ],
+  "characters": {
+    "models": [
+      {
+        "id": "character-feminine",
+        "path": "/kenney_animated-characters-protagonists/Models/GLB format/character-feminine.glb",
+        "rawSize": [
+          2.9695,
+          3.0827,
+          0.5408
+        ],
+        "scale": 0.5839,
+        "pivotOffsetY": -0.0061,
+        "normalizedSize": [
+          1.734,
+          1.8,
+          0.316
+        ]
+      },
+      {
+        "id": "character-large",
+        "path": "/kenney_animated-characters-protagonists/Models/GLB format/character-large.glb",
+        "rawSize": [
+          3.0688,
+          3.0827,
+          0.5632
+        ],
+        "scale": 0.6228,
+        "pivotOffsetY": -0.0065,
+        "normalizedSize": [
+          1.911,
+          1.92,
+          0.351
+        ]
+      },
+      {
+        "id": "character-medium",
+        "path": "/kenney_animated-characters-protagonists/Models/GLB format/character-medium.glb",
+        "rawSize": [
+          3.6186,
+          3.7647,
+          1.0481
+        ],
+        "scale": 0.4781,
+        "pivotOffsetY": -0.0003,
+        "normalizedSize": [
+          1.73,
+          1.8,
+          0.501
+        ]
+      },
+      {
+        "id": "character-small",
+        "path": "/kenney_animated-characters-protagonists/Models/GLB format/character-small.glb",
+        "rawSize": [
+          2.8686,
+          3.5829,
+          1.3773
+        ],
+        "scale": 0.4689,
+        "pivotOffsetY": 0.0001,
+        "normalizedSize": [
+          1.345,
+          1.68,
+          0.646
+        ]
+      }
+    ],
+    "animations": [
+      {
+        "id": "attack",
+        "path": "/kenney_animated-characters-protagonists/Animations/GLB format/attack.glb",
+        "clips": [
+          "0.Targeting Pose",
+          "Attack"
+        ]
+      },
+      {
+        "id": "crouch",
+        "path": "/kenney_animated-characters-protagonists/Animations/GLB format/crouch.glb",
+        "clips": [
+          "0.Targeting Pose",
+          "Crouch"
+        ]
+      },
+      {
+        "id": "death",
+        "path": "/kenney_animated-characters-protagonists/Animations/GLB format/death.glb",
+        "clips": [
+          "0.Targeting Pose",
+          "Death"
+        ]
+      },
+      {
+        "id": "idle",
+        "path": "/kenney_animated-characters-protagonists/Animations/GLB format/idle.glb",
+        "clips": [
+          "0.Targeting Pose",
+          "Idle"
+        ]
+      },
+      {
+        "id": "jump",
+        "path": "/kenney_animated-characters-protagonists/Animations/GLB format/jump.glb",
+        "clips": [
+          "0.Targeting Pose",
+          "Jump"
+        ]
+      },
+      {
+        "id": "kick",
+        "path": "/kenney_animated-characters-protagonists/Animations/GLB format/kick.glb",
+        "clips": [
+          "0.Targeting Pose",
+          "Kick"
+        ]
+      },
+      {
+        "id": "punch",
+        "path": "/kenney_animated-characters-protagonists/Animations/GLB format/punch.glb",
+        "clips": [
+          "0.Targeting Pose",
+          "Punch"
+        ]
+      },
+      {
+        "id": "run",
+        "path": "/kenney_animated-characters-protagonists/Animations/GLB format/run.glb",
+        "clips": [
+          "0.Targeting Pose",
+          "Run"
+        ]
+      },
+      {
+        "id": "shoot",
+        "path": "/kenney_animated-characters-protagonists/Animations/GLB format/shoot.glb",
+        "clips": [
+          "0.Targeting Pose",
+          "Shoot"
+        ]
+      },
+      {
+        "id": "walk",
+        "path": "/kenney_animated-characters-protagonists/Animations/GLB format/walk.glb",
+        "clips": [
+          "0.Targeting Pose",
+          "Walk"
+        ]
+      }
+    ],
+    "skins": [
+      "/kenney_animated-characters-protagonists/Skins/adventurer.png",
+      "/kenney_animated-characters-protagonists/Skins/criminal-masculine.png",
+      "/kenney_animated-characters-protagonists/Skins/cyborg-feminine.png",
+      "/kenney_animated-characters-protagonists/Skins/skater-feminine.png",
+      "/kenney_animated-characters-protagonists/Skins/skater-masculine.png"
+    ]
+  }
+}
