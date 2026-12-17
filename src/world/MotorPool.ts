@@ -188,11 +188,35 @@ export class MotorPool {
     if(smash){car.damaged=true;this.onImpact?.()}
   }
 
+  drop(){
+    const car=this.held;
+    if(!car)return;
+    this.held=undefined;
+    car.state='loose';car.age=.3;car.previous.setScalar(0);
+    car.body.setBodyType(RAPIER.RigidBodyType.Dynamic,true);
+    car.body.collider(0).setCollisionGroups(propMask);
+    car.body.setLinvel(car.previous,true);
+  }
+
+  strike(handle:number,dir:THREE.Vector3){
+    const car=this.cars.find(c=>c.state==='driving' && c.body.collider(0).handle===handle);
+    if(!car)return;
+    this.launch(car,dir,true);
+  }
+
+  shockwave(origin:THREE.Vector3){
+    for(const car of this.cars){
+      const offset=this.point.copy(car.body.translation()).sub(origin);
+      if(car.state!=='driving' || offset.lengthSq()>11*11)continue;
+      this.launch(car,offset.normalize(),true);
+    }
+  }
+
   public interact(dt:number,player:PlayerController,input:InputManager,forward:THREE.Vector3,yaw:number){
     this.invulnerability-=dt;
     const origin=player.rigidBody.translation();
     const velocity=player.rigidBody.linvel();
-    const grab=input.wasKeyJustPressed('KeyG'), smash=input.wasKeyJustPressed('KeyX');
+    const grab=player.canLift && input.wasKeyJustPressed('KeyG'), smash=player.canLift && input.wasKeyJustPressed('KeyX');
     let nearest:Car|undefined, best=10;
     for(const car of this.cars){
       const b=car.body;
@@ -247,7 +271,7 @@ export class MotorPool {
         this.launch(this.held,forward,smash);
         player.throwTime=.29;
       }
-    } else if(nearest) {
+    } else if(nearest && player.canLift && (player.kit===undefined || best<5)) {
       this.hint=best<5?'G  Lift car   /   X  Smash':'G  Pull car';
       if(grab){
         this.held=nearest;

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type {PlayerController} from '../player/PlayerController';
 import {CharacterMesh} from '../player/CharacterMesh';
 import {CollisionGroup as G,packCollisionGroups,PhysicsWorld} from '../physics/PhysicsWorld';
 import {MotorPool} from './MotorPool';
@@ -43,35 +44,109 @@ export class StreetResponse {
   private crack=fracture();
   private muzzle=new T.Mesh(new T.CylinderGeometry(.021,.022,1,6),new T.MeshBasicMaterial({color:0xedffff}));
   private flash=0;
+  private reload=0;
+  private slam=false;
+  private shield?:T.Object3D;
+  private heldShield?:T.Object3D;
+  private start=new T.Vector3();
+  private finish=new T.Vector3();
+  private hand=new T.Vector3();
+  private ring=new T.Mesh(new T.RingGeometry(.87,1,48),new T.MeshBasicMaterial({
+    color:0xc3d48f,transparent:true,depthWrite:false,side:T.DoubleSide
+  }));
+  private pulse=0;
+  private bolt=new T.Line(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(new Float32Array(39),3)),
+    new T.LineBasicMaterial({color:0x78cfff,toneMapped:false}));
+  private stun=false;
+  get cooldown(){return this.reload}
   private up=new T.Vector3(0,1,0);
   get wanted(){return this.wantedTime>0}
   constructor(private scene:T.Scene,private physics:PhysicsWorld,private fleet:MotorPool,
     private hurt:(n:number,reason:string)=>void){
-    scene.add(this.shards,this.muzzle,...this.officers.map(o=>o.actor.root));
+    this.ring.rotation.x=-Math.PI/2;
+    this.ring.visible=this.bolt.visible=false;
+    this.bolt.frustumCulled=false;
+    scene.add(this.ring,this.bolt,this.shards,this.muzzle,...this.officers.map(o=>o.actor.root));
     this.shards.frustumCulled=false;
     this.shards.visible=this.muzzle.visible=false;
     this.reset();
     fleet.hurt=hurt;
     fleet.crime=()=>{this.wantedTime=19;this.hurt(8,'Collision debris')};
   }
+  cancelPower(){
+    if(this.shield)this.shield.visible=false;
+    if(this.heldShield)this.heldShield.visible=true;
+    this.heldShield=undefined;
+    this.slam=this.stun=this.ring.visible=this.bolt.visible=this.muzzle.visible=false;
+    this.reload=this.flash=this.pulse=0;
+  }
   reset(){
+    this.cancelPower();
     this.wantedTime=0;
     this.officers.forEach(o=>{o.actor.root.position.copy(o.home);o.hurt=o.delay=0});
   }
-  shoot(p:T.Vector3,cam:T.Vector3,dir:T.Vector3){
-    this.flash=.18;
-    this.aim.copy(cam).addScaledVector(dir,60);
-    for(const o of this.officers){
-      const v=this.path.copy(o.actor.root.position);v.y+=1;
-      this.aim.copy(v);
-      v.sub(cam);
-      if(v.length()<30 && v.normalize().dot(dir)>.985){
-        o.hurt=2.5;this.wantedTime=24;this.hurt(9,'Police response');return;
+  power(dt:number,player:PlayerController,trigger:boolean,cam:T.Vector3,dir:T.Vector3){
+    const kit=player.kit;
+    if(!kit)return;
+    const p=player.getPosition(this.originPower);
+    this.reload=Math.max(0,this.reload-dt);
+    if(this.slam && !player.isGrounded()){
+      const v=player.rigidBody.linvel();
+      player.rigidBody.setLinvel({x:v.x,y:-45,z:v.z},true);
+      return;
+    }
+    if(!this.slam && (!trigger || this.reload || player.carrying))return;
+    player.throwTime=.34;
+    if(kit.attack==='Smash' && !player.isGrounded()){
+      this.slam=true;return;
+    }
+    this.reload=kit.cooldown;
+    player.mesh.getHandWorldPos(this.hand,1);
+    if(kit.attack==='Smash'){
+      this.slam=false;
+      this.pulse=.56;
+      this.ring.position.copy(p);this.ring.position.y-=.67;
+      this.fleet.shockwave(p);
+      for(const o of this.officers)if(o.actor.root.position.distanceTo(p)<11){
+        o.hurt=3;this.wantedTime=24;this.hurt(12,'Officer struck');
+      }
+    }else{
+      this.shoot(p,cam,dir,kit.attack);
+      if(kit.attack==='Shield'){
+        this.heldShield=player.mesh.root.getObjectByName('shield')!;
+        if(!this.shield){
+          this.shield=this.heldShield.clone();
+          this.scene.add(this.shield);
+        }
+        this.heldShield.visible=false;
+        this.shield.visible=true;
+        this.start.copy(this.hand);this.finish.copy(this.aim);
       }
     }
-    this.aim.copy(cam).addScaledVector(dir,60);
-    const hit=this.physics.castRay(cam,dir,84,true,packCollisionGroups(G.PLAYER,G.WORLD));
-    if(!hit || hit.collider.halfExtents().y<4 || Math.abs(hit.normal.y)>.1)return;
+    return kit.attack;
+  }
+  private originPower=new T.Vector3();
+  shoot(p:T.Vector3,cam:T.Vector3,dir:T.Vector3,kind='Web'){
+    this.stun=kind==='Widow’s Bite';
+    const shield=kind==='Shield';
+    const range=this.stun?20:shield?32:84;
+    this.flash=shield?0:this.stun?.25:.16;
+    this.muzzle.material.color.setHex(kind==='Web'?0xedffff:0x61dfff);
+    const hit=this.physics.castRay(cam,dir,range,true,packCollisionGroups(G.PLAYER,kind==='Web'?G.WORLD:G.WORLD|G.PROP));
+    this.aim.copy(cam).addScaledVector(dir,hit?.distance??range);
+    for(const o of this.officers){
+      const v=this.path.copy(o.actor.root.position);v.y+=1;
+      v.sub(cam);
+      if(v.length()<Math.min(hit?.distance??range,30) && v.normalize().dot(dir)>.985){
+        this.aim.copy(o.actor.root.position);this.aim.y+=1;
+        o.hurt=this.stun?6:2.5;this.wantedTime=24;this.hurt(9,'Police response');return;
+      }
+    }
+    if(!hit || this.stun)return;
+    if(!hit.collider.parent()?.isFixed()){
+      this.fleet.strike(hit.collider.handle,dir);return;
+    }
+    if(hit.collider.halfExtents().y<4 || Math.abs(hit.normal.y)>.1)return;
     this.aim.copy(hit.point);
     const ext=hit.collider.halfExtents(),c=hit.collider.translation();
     const side=Math.abs(hit.normal.z)>.5;
@@ -95,10 +170,39 @@ export class StreetResponse {
   }
   update(dt:number,p:T.Vector3){
     this.wantedTime-=dt;this.age+=dt;this.flash-=dt;
-    this.muzzle.visible=this.flash>0;
+    if(this.heldShield && this.shield){
+      const t=1-this.reload/1.04;
+      if(t>=1){
+        this.heldShield.visible=true;this.heldShield=undefined;this.shield.visible=false;
+      }else{
+        this.heldShield.getWorldPosition(this.hand);
+        if(t<.5)this.shield.position.lerpVectors(this.start,this.finish,t*2);
+        else this.shield.position.lerpVectors(this.finish,this.hand,t*2-1);
+        this.shield.position.y+=Math.sin(t*2*Math.PI)*.72;
+        this.shield.rotation.set(1.08,.36*Math.cos(t*7),t*32);
+      }
+    }
+    this.pulse-=dt;
+    this.ring.visible=this.pulse>0;
+    if(this.ring.visible){
+      this.ring.scale.setScalar(1+(.56-this.pulse)*20);
+      this.ring.material.opacity=this.pulse*1.5;
+    }
+    const source=this.reload?this.hand:p;
+    this.bolt.visible=this.flash>0 && this.stun;
+    if(this.bolt.visible){
+      const attr=this.bolt.geometry.attributes.position;
+      for(let i=0;i<=12;i++){
+        this.path.lerpVectors(source,this.aim,i/12);
+        const amp=i===0||i===12?0:.52;
+        attr.setXYZ(i,this.path.x+(Math.random()-.5)*amp,this.path.y+(Math.random()-.5)*amp,this.path.z);
+      }
+      attr.needsUpdate=true;
+    }
+    this.muzzle.visible=this.flash>0 && !this.stun;
     if(this.muzzle.visible){
-      this.muzzle.position.lerpVectors(p,this.aim,.5);
-      this.path.subVectors(this.aim,p);
+      this.muzzle.position.lerpVectors(source,this.aim,.5);
+      this.path.subVectors(this.aim,source);
       this.muzzle.scale.y=this.path.length();
       this.muzzle.quaternion.setFromUnitVectors(this.up,this.path.normalize());
     }

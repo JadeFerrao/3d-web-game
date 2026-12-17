@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { SwingVisualState } from './WebSwinger';
 
-export type CharacterAnimState = 'idle' | 'walk' | 'sprint' | 'jump' | 'fall' | 'swing' | 'dive' | 'climb' | 'glide';
+export type CharacterAnimState = 'idle' | 'walk' | 'sprint' | 'jump' | 'flight' | 'fall' | 'swing' | 'dive' | 'climb' | 'glide';
 
 const cloth = 0x151d2a, plate = 0x303d51, edge = 0x7a8fa2, black = 0x080d16;
 const red = 0xeb2333, darkRed = 0x661327, cream = 0xfff4da;
@@ -211,6 +211,7 @@ export class CharacterMesh {
   private readonly wings=new THREE.Group();
   private canopy=0;
   private roll=0;
+  dodge(){this.roll=.61}
   get rolling(){return this.roll>0}
   private lastGround=false;
   private readonly palm=new THREE.Vector3();
@@ -232,10 +233,6 @@ export class CharacterMesh {
           jet.position.set(0,-.088,.023);
           boot.add(jet);this.jets.push(jet);
         }
-      }else if(roster.some(r=>r.name===rival)){
-        for(const _ of this.limbs)this.addWing();
-        this.wings.visible=false;
-        this.hips.add(this.wings);
       }
       return;
     }
@@ -491,23 +488,24 @@ export class CharacterMesh {
     const climb = state==='climb';
     const run = state === 'walk' || state === 'sprint';
     const ground = run || state === 'idle';
-    if(ground&&!this.lastGround&&this.previousVy < -5)this.roll=.61;
+    if(ground&&!this.lastGround&&this.previousVy < -5 && this.rival!=='Hulk' && this.rival!=='Iron Man')this.roll=.61;
     this.lastGround=ground;
     this.roll=ground?Math.max(0,this.roll-dt):0;
     const rollPhase=this.roll>0?1-this.roll/.61:0;
     const tuck=Math.sin(rollPhase*Math.PI);
     for(const jet of this.jets){
-      jet.visible=state==='glide' || state==='jump';
-      jet.scale.y=(state==='glide'?1.35:.8)+.12*Math.sin(this.time*32);
+      jet.visible=state==='flight';
+      jet.scale.y=(.8+Math.min(1.1,speed/60))+.12*Math.sin(this.time*32);
     }
     this.shadow.visible = ground;
     const swing = state === 'swing';
     const rise = THREE.MathUtils.clamp(velocity.y / 21,-1,1);
-    const freefall=state==='dive'||state==='glide';
+    const flight=state==='flight';
+    const freefall=(state==='dive'||state==='glide') && !roster.some(r=>r.name===this.rival);
     const bank=rope.bankAngle;
     // Rotate the pelvis and shoulder girdle together in the air, keeping
     // the knees downstream of the torso even in a nearly vertical dive.
-    dampAngle(this.hips.rotation,'x',freefall?(state==='glide'?1.24:1.65):swing?-.18*rise:0,.089,dt);
+    dampAngle(this.hips.rotation,'x',flight?Math.min(1.37,speed*.036):freefall?(state==='glide'?1.24:1.65):swing?-.18*rise:0,.089,dt);
     if(this.roll>0)this.hips.rotation.x=rollPhase*2*Math.PI;
     dampAngle(this.hips.rotation,'z',swing?bank*.33:0,.103,dt);
 
@@ -521,18 +519,20 @@ export class CharacterMesh {
     const height = ground ? (run ? .868+.053*Math.cos(2*this.phase) : .94) - this.impact : .92;
     this.hips.position.y += (height-this.hips.position.y)*blend;
     if(this.roll>0)this.hips.position.y=.94-.42*tuck;
-    const lean = climb ? .09 : freefall ? .06 : swing ? .17 - rise*.49 : ground ? .08 + .25*stride + this.impact*2 : .57-rise*.51;
+    const lean = flight?.08:climb ? .09 : freefall ? .06 : swing ? .17 - rise*.49 : ground ? .08 + .25*stride + this.impact*2 : .57-rise*.51;
     dampAngle(this.torso.rotation,'x',lean,.085,dt);
     this.torso.rotation.z += ((swing ? rope.bankAngle*.43 : 0)-this.torso.rotation.z)*blend;
     const twist = run ? .18*Math.sin(this.phase) : swing ? -.29*handSide : .042*Math.sin(this.time*2);
     this.torso.rotation.y += (twist-this.torso.rotation.y)*blend;
-    this.head.rotation.x=this.roll>0?.83*tuck:-this.torso.rotation.x*.62-(freefall?1.5:0)*.36;
+    this.head.rotation.x=this.roll>0?.83*tuck:-this.torso.rotation.x*.62-(freefall?1.5:flight?Math.min(2,speed*.06):0)*.36;
     for (const {side,thigh,shin,boot,arm,forearm,fingers} of this.limbs) {
       const phase = this.phase + (side===1 ? 0 : Math.PI);
       const lead = side === handSide;
       let hip:number, knee:number, armPitch:number, spread:number, elbow:number;
       dampAngle(fingers.rotation,'z',freefall || climb || (swing&&!lead)?0:side*1.35,.055,dt);
-      if(freefall){
+      if(flight){
+        knee=.1;hip=-.08+side*.05;armPitch=.26;elbow=-.05;spread=.31;
+      }else if(freefall){
         knee=.26+.13*Math.sin(this.time*3+side);
         hip=-.13+side*.076;
         armPitch=.08;
@@ -574,7 +574,9 @@ export class CharacterMesh {
       thigh.rotation.z += (-side*(freefall ? .24 : climb ? .18 : ground ? .044 : lead ? .61 : .26)-thigh.rotation.z)*blend;
       damp(shin.rotation,'x',knee,ground ? .034 : .068,dt);
       boot.rotation.x += ((climb ? .19-hip-knee : ground ? -hip-knee : .48)-boot.rotation.x)*blend;
-      if(carrying || throwTime>0){
+      if(this.rival==='Hulk' && throwTime>0){
+        armPitch=-2.8*Math.min(1,throwTime*3);elbow=-.37;spread=.62;
+      }else if(carrying || (throwTime>0 && (!this.rival || side===1))){
         armPitch = carrying ? -2.89 : -1.33;
         spread = .22;
         elbow = -.25;

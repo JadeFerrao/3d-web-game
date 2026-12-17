@@ -131,7 +131,7 @@ class Game {
     player.swinger.trees=city.treeHooks;
     player.swinger.helicopter=this.incidents.patrol.hull.position;
     player.onLand=speed=>{
-      const threshold=player.mesh.rival==='Hulk'?39:28;
+      const threshold=player.mesh.rival==='Hulk'?53:28;
       if(speed>threshold)this.damage(Math.min(100,Math.round((speed-threshold)*2.32)),'Hard landing');
       if(speed>12){this.audio.cue(132,42,.16);this.cameraController.triggerShake(.087,.18)}
     };
@@ -170,7 +170,12 @@ class Game {
         this.firstPlay=false;
         this.startScene();
       }else{
-        if(m.phase==='roam')this.player.wear(roster[this.hud.activeHero].name);
+        if(m.phase==='roam' && this.player.kit?.name!==roster[this.hud.activeHero].name){
+          this.traffic.fleet.drop();
+          this.player.carrying=false;
+          this.response.cancelPower();
+          this.player.wear(roster[this.hud.activeHero].name);
+        }
         this.story.resume();
       }
       if(!this.paused && !this.story.active)this.input.requestPointerLock();
@@ -305,6 +310,7 @@ class Game {
 
   private damage(amount:number,reason:string){
     if(this.dead || this.story.active || this.paused)return;
+    if(this.player.evading && reason!=='Hard landing')return;
     if(this.player.mesh.rival==='Captain America' && reason!=='Hard landing')amount=Math.ceil(amount*.55);
     this.health=Math.max(0,this.health-amount);
     this.audio.cue(138,37,.25);
@@ -462,9 +468,15 @@ class Game {
       this.traffic.drive(fixedDt,this.scratchPlayerPos);
       for(const key of ['W','J','Q','E','F','C','H','R'])
         if(this.input.wasKeyJustPressed('Key'+key))this.pressed.add('Key'+key);
-      if(this.input.wasKeyJustPressed('KeyY') && !this.player.swinger.hanging && !mission.powerless &&
+      if(this.player.kit){
+        const power=this.response.power(fixedDt,this.player,this.input.isSwingHeld() || this.input.wasKeyJustPressed('KeyJ'),this.scratchCamPos,this.scratchCamDir);
+        if(power==='Smash'){
+          this.cameraController.triggerShake(.24,.34);this.audio.cue(114,28,.38);
+        }else if(power)this.audio.cue(power==='Shield'?540:power==='Repulsor'?1900:2600,170,.22);
+      }
+      if(!this.player.kit && this.input.wasKeyJustPressed('KeyY') && !this.player.swinger.hanging && !mission.powerless &&
         !this.player.swinger.canHook(this.scratchPlayerPos))this.hud.say('Skyhook','I need to be under a helicopter, within 145 metres.');
-      if(this.input.wasKeyJustPressed('KeyJ')&&!mission.powerless && ![2,7,9].includes(mission.index)){
+      if(!this.player.kit && this.input.wasKeyJustPressed('KeyJ')&&!mission.powerless && ![2,7,9].includes(mission.index)){
         this.response.shoot(this.scratchPlayerPos,this.scratchCamPos,this.scratchCamDir);
         this.player.throwTime=.26;
         this.audio.cue(1480,180,.16);
@@ -476,8 +488,7 @@ class Game {
           this.hud.say(...lines[line] as [string,string]);
         }else if(line===-2){
           this.audio.cue(630,1150,.28);
-          void this.audio.line('kai-city-talk',9);
-          this.hud.say(...lines[9] as [string,string]);
+          this.hud.say('Pepper','Lead Pepper back to Nina.');
         }
       }
       if(!mission.powerless)this.traffic.fleet.interact(fixedDt,this.player,this.input,this.scratchCamDir,camYaw);
@@ -576,7 +587,7 @@ class Game {
 
     this.hud.update(dt,this.debugSnapshot,missionStatus,this.cameraController.camera,
       this.player.carrying?this.traffic.fleet.hint:this.traffic.hint || this.traffic.fleet.hint,
-      this.health,this.response.wanted);
+      this.health,this.response.wanted,this.response.cooldown);
   };
 }
 

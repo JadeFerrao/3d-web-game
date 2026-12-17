@@ -1,3 +1,4 @@
+import {roster, type Kit} from './Roster';
 import RAPIER from '@dimforge/rapier3d-compat';
 import * as THREE from 'three';
 import { CONFIG } from '../config';
@@ -15,6 +16,11 @@ export class PlayerController {
   public readonly rigidBody: RAPIER.RigidBody;
   public readonly collider: RAPIER.Collider;
   public mesh: CharacterMesh;
+  kit?:Kit;
+  private flying=false;
+  private evade=0;
+  get evading(){return this.evade>.58}
+  get canLift(){return !this.powerless && (!this.kit || this.kit.name==='Hulk' || this.kit.name==='Iron Man')}
   private models=new Map<string,CharacterMesh>();
   wear(name:string){
     let next=this.models.get(name);
@@ -23,6 +29,10 @@ export class PlayerController {
       this.models.set(name,next);
     }
     if(next===this.mesh)return;
+    this.swinger.release(this.rigidBody);
+    this.kit=roster.find(r=>r.name===name);
+    this.flying=this.climbing=false;
+    this.evade=this.mantle=this.vaultWindow=this.throwTime=0;
     const old=this.mesh.root;
     next.root.position.copy(old.position);
     next.root.rotation.y=this.facingYaw;
@@ -165,9 +175,10 @@ export class PlayerController {
     this.previous.copy(this.position);
     const lateralInput = this.getLateralInput(input);
     if(this.suspended){this.suspended=false;this.fallingSpeed=0}
-    const hookKey=input.wasKeyJustPressed('KeyY')&&!this.powerless;
+    const webs=!this.kit && !this.powerless;
+    const hookKey=webs && input.wasKeyJustPressed('KeyY');
     const hang=this.swinger.hanging;
-    const swingHeld = !this.powerless && (hang?!hookKey:input.isSwingHeld() || hookKey);
+    const swingHeld = webs && (hang?!hookKey:input.isSwingHeld() || hookKey);
     if(hookKey){this.attachDelay=0;this.waitForRelease=false}
     if(this.velocity.y<-1)this.fallingSpeed=-this.velocity.y;
     else if(this.velocity.y>1)this.fallingSpeed=0;
@@ -206,17 +217,46 @@ export class PlayerController {
     }
 
     // Buffer the same launch during a line transfer, even at low frame rates.
-    if (jump && this.vaultWindow > 0 && !this.grounded && !this.climbing) {
+    if (webs && jump && this.vaultWindow > 0 && !this.grounded && !this.climbing) {
       this.vaultWindow = 0;
       this.velocity.y = this.swinger.launchSpeed(this.velocity);
       this.rigidBody.setLinvel(this.velocity,true);
       this.waitForRelease = swingHeld;
       return;
     }
-    if (!this.powerless && this.updateWall(input, jump,dt)) return;
+    if (webs && this.updateWall(input, jump,dt)) return;
 
     // Standard ground & airborne movement
     this.checkGround();
+    const ctrl=input.isKeyDown('ControlLeft') || input.isKeyDown('ControlRight');
+    const kit=this.kit?.name;
+    if(kit==='Iron Man'){
+      if(this.grounded)this.flying=false;
+      if(input.isKeyDown('Space') || jump)this.flying=true;
+      if(this.flying){
+        this.grounded=false;
+        this.fallingSpeed=this.coyoteTimer=this.jumpBufferTimer=0;
+        const boost=input.isShiftDown();
+        const thrust=boost?62:33;
+        const targetY=ctrl?-19:input.isKeyDown('Space')?(boost?37:23):0;
+        const vy=moveToward(this.velocity.y,this.position.y>=360?Math.min(0,targetY):targetY,dt*94);
+        this.rigidBody.setLinvel({
+          x:moveToward(this.velocity.x,this.scratchWishDir.x*thrust,dt*81),
+          y:vy-CONFIG.physics.gravity*dt,
+          z:moveToward(this.velocity.z,this.scratchWishDir.z*thrust,dt*81)
+        },true);
+        return;
+      }
+    }
+    this.evade=Math.max(0,this.evade-dt);
+    if(kit==='Black Widow' && this.grounded && !this.evade && ctrl){
+      this.evade=1.06;
+      this.mesh.dodge();
+      const dir=this.scratchWishDir;
+      if(!dir.lengthSq())dir.set(-Math.sin(cameraYaw),0,-Math.cos(cameraYaw));
+      this.rigidBody.setLinvel({x:dir.x*14,y:0,z:dir.z*14},true);
+    }
+    if(this.evading)return;
     if(this.grounded && this.fallingSpeed>0){
       this.onLand?.(this.fallingSpeed);
       this.fallingSpeed=0;
@@ -237,7 +277,7 @@ export class PlayerController {
     const hasMoveInput = this.scratchWishDir.lengthSq() > 0.0001;
     const isSprinting = input.isShiftDown() && hasMoveInput;
     const maxGroundSpeed = this.powerless?(isSprinting?7:4.6):isSprinting
-      ? CONFIG.player.sprintSpeed*(this.mesh.rival==='Black Widow'?1.29:1)
+      ? (kit==='Black Widow'?12:kit==='Captain America'?18:kit==='Iron Man'?11:CONFIG.player.sprintSpeed)
       : CONFIG.player.walkSpeed;
 
     let vx = this.velocity.x;
@@ -281,14 +321,13 @@ export class PlayerController {
         vz *= dragFactor;
       }
 
-      if(input.isKeyDown('ControlLeft') || input.isKeyDown('ControlRight')){
+      if(webs && ctrl){
         this.plunge=true;
         vy=Math.max(-72,vy-49*dt);
-      } else if (!this.powerless && vy < 0 && input.isKeyDown('Space')) {
+      } else if (webs && vy < 0 && input.isKeyDown('Space')) {
         this.glide = true;
-        const powered=this.mesh.rival==='Iron Man';
-        const glideSpeed=powered?49:36;
-        vy = moveToward(vy,powered?-4:-6,dt*75);
+        const glideSpeed=36;
+        vy = moveToward(vy,-6,dt*75);
         const forward = this.scratchForward.set(-Math.sin(cameraYaw),0,-Math.cos(cameraYaw));
         vx = moveToward(vx,forward.x*glideSpeed,dt*32);
         vz = moveToward(vz,forward.z*glideSpeed,dt*32);
@@ -301,7 +340,11 @@ export class PlayerController {
     }
 
     if (this.jumpBufferTimer > 0 && this.coyoteTimer > 0) {
-      vy = this.powerless?6.2:this.mesh.rival==='Hulk'?32:CONFIG.player.jumpSpeed;
+      vy = this.powerless?6.2:kit==='Hulk'?39:kit==='Captain America'?13:kit==='Black Widow'?8.6:CONFIG.player.jumpSpeed;
+      if(kit==='Hulk' && hasMoveInput){
+        vx=this.scratchWishDir.x*28;
+        vz=this.scratchWishDir.z*28;
+      }
       this.grounded = false;
       this.coyoteTimer = 0;
       this.jumpBufferTimer = 0;
@@ -382,7 +425,7 @@ export class PlayerController {
 
   public reset(street=false,checkpoint?:THREE.Vector3): void {
     this.swinger.release(this.rigidBody);
-    this.fallingSpeed=0;this.suspended=false;
+    this.fallingSpeed=this.evade=0;this.suspended=this.flying=false;
     const start = checkpoint??(street ? this.scratchCastOrigin.set(0,1.1,129) : this.spawn);
     this.rigidBody.setTranslation(start, true);
     this.rigidBody.setLinvel(this.scratchWishDir.setScalar(0), true);
@@ -442,7 +485,8 @@ export class PlayerController {
       }
     }
 
-    if(this.climbing) this.animState = 'climb';
+    if(this.flying)this.animState='flight';
+    else if(this.climbing) this.animState = 'climb';
     else if(this.glide) this.animState = 'glide';
     else if (this.swinger.isActive()) {
       this.animState = 'swing';
@@ -461,6 +505,7 @@ export class PlayerController {
     }
 
     this.mesh.update(dt, this.animState, this.velocity, this.swinger.visualState, this.swinger.handSide, this.carrying, this.throwTime);
+    if(this.kit || this.powerless)return;
     this.mesh.getHandWorldPos(this.scratchHandPos, this.swinger.handSide);
     this.swinger.updateVisuals(
       dt,
@@ -491,7 +536,7 @@ export class PlayerController {
   }
 
   public isAnchorAvailable(): boolean {
-    return this.swinger.visualState.previewAnchorAvailable;
+    return !this.kit && !this.powerless && this.swinger.visualState.previewAnchorAvailable;
   }
 
   public getSwingBankAngle(): number {

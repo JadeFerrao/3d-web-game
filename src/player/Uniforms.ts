@@ -126,7 +126,7 @@ export function uniform(role:string,root:T.Group,hips:Part,body:Part,head:Part,e
     if(widow)for(let k=0;k<5;k++)forearm.strip(x*.055,-.15+k*.019,0,.036,.012,.092,0xd5a150);
     if(iron)forearm.pad(-x*.067,-.319,.012,.009,.039,.037,0xe0ffff);
     if(cap&&x>0){
-      const shield=new T.Group();
+      const shield=new T.Group();shield.name='shield';
       const front=new T.MeshStandardMaterial({color:red,metalness:.25});
       for(const [k,tint] of [red,white,red,blue].entries()){
         const mesh=new T.Mesh(new T.CylinderGeometry(.375-k*.072,.375-k*.072,.033,48).rotateX(Math.PI/2),

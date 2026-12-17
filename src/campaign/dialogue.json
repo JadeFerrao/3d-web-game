@@ -1,35 +1,180 @@
 [
- {"intro":[["Mom","Kai, you’re late. Again. I’m still on shift at Mercy."],["Kai","Last delivery, Mom. Wait. That chopper’s way too low."],["Pilot","Mayday! Lost the tail rotor. We’re falling toward the children’s ward!"],["Kai","Same pins and needles as the lab fire. Something’s about to break."]],
- "mid":[["Pilot","The line’s slipping! Keep tension on the nose!"]],
- "end":[["Pilot","We’re down. Everyone’s breathing. Who do I thank?"],["Kai","Skyhook. Anybody know who ordered the noodles?"],["Vale","Kai, it’s Professor Vale. That helicopter carried my research. Where’s the case?"]]},
- {"intro":[["Pilot","Someone took Vale’s case onto the eastbound train."],["Kai","I see it. Why isn’t it slowing down?"],["Vale","The brakes were sabotaged. Anchor yourself to the last car."]],
- "mid":[["Kai","That bend’s getting awfully close. Hold together."]],
- "end":[["Kai","Train’s stopped. The case is empty. There’s a bank receipt inside."],["Vale","Follow it. And Kai? You’re the best student I ever taught."]]},
- {"intro":[["Dreadweight","Tell security to open the vault or I drop these cars."],["Kai","Easy. There’s a kid in the back seat."],["Vale","Overload your suit. Bind his gravity rig while the field collapses."]],
- "mid":[["Dreadweight","Who taught you how my rig works?"]],
- "end":[["Dreadweight","Vale paid me to steal one deposit box. Yours."],["Kai","That’s my blood sample. From the day the lab blew."],["Voltra","Step away from the sample. Slowly."]]},
- {"intro":[["Voltra","Every thief I catch has your blood on their equipment."],["Kai","I’m starting to take that personally."],["Voltra","Then dodge. I need to know if the reflexes are real."]],
- "mid":[["Voltra","Watch the charge. You can feel it before I fire."]],
- "end":[["Voltra","Zoya Khan. Voltra on the radio. Someone’s copying our powers."],["Kai","You always introduce yourself three lightning strikes in?"],["Voltra","Only to people I like. Call me if your webs need juice."]]},
- {"intro":[["Mirage","A thousand witnesses, Skyhook. Every one will swear you robbed that bank."],["Voltra","Copies fool cameras. Only the real one trips your danger sense."]],
- "mid":[["Kai","There. One heartbeat behind all those faces."]],
- "end":[["Mirage","Vale promised his machine would cure his daughter. We were just donors."],["Voltra","Tidebreaker’s washing the evidence down Canal Street. Move!"]]},
- {"intro":[["Mom","Mercy evacuated pediatrics. Our bus is sliding into the underpass!"],["Tidebreaker","That lab poisoned the river. I’m sending it back."],["Kai","Mom, stay on the line. I’ll find help."]],
- "mid":[["Mom","The front wheels are lifting! There are kids in here!"]],
- "end":[["Mom","Skyhook caught us. His voice sounded just like yours."],["Kai","Bad reception, Mom. I’ll call you back."],["Voltra","The flood exposed a drone nest under Times Square."]]},
- {"intro":[["Swarm","Sample located. Harvesting electrical response."],["Voltra","Those drones just took half my charge. They’re building a body."],["Kai","I’ll web the joints. You fry whatever’s left."]],
- "mid":[["Swarm","Transfer in progress. Recipient, Adrian Vale."]],
- "end":[["Voltra","Follow that uplink. I’ll keep the square clear."],["Kai","He was the only teacher who thought I’d make it."]]},
- {"intro":[["Vale","My daughter stops breathing in her sleep. Your cells could repair her lungs."],["Kai","You caused the accident. You knew I’d be in that room."],["Vale","You were nineteen. Healthy. Your blood was the only match for Elise."],["Kai","I trusted you."]],
- "mid":[["Voltra","Nullwright’s using our powers. Cut those cables before he takes yours!"]],
- "end":[["Vale","You won’t need the mask anymore."],["Kai","My hands. No webs. I can’t feel anything."],["Mom","Kai? The ceiling came down in Emergency. I’m trapped."]]},
- {"intro":[["Kai","Zoya, he took everything. What am I supposed to do?"],["Voltra","Find a lever. Get your mother out. I’ll hold the tower."],["Mom","I can hear you, Kai. Keep talking."]],
- "mid":[["Kai","Keep squeezing my hand, Mom. One more push."]],
- "end":[["Mom","That sleeve. I stitched it myself. Kai, you saved our bus."],["Kai","Mom, if anyone finds out…"],["Mom","I know how to keep a patient’s confidence. Go."],["Voltra","I found your sample. One charge should wake your cells up."]]},
- {"intro":[["Voltra","Your webs are back. My charge won’t last. Take the tower."],["Vale","I gave you the sky, Kai."],["Kai","You don’t get to take people with it."]],
- "mid":[["Voltra","He’s retreating up the spire. Climb! I’ll ground the lightning."]],
- "summit":[["Vale","Destroy the archive and my daughter loses her only chance."]],
- "end":[["Voltra","The machine’s down. The archive has the cure and every donor’s identity."],["Kai","If I keep it, someone could build another machine."]],
- "save":[["Kai","Send the cure to Mercy. Seal the donor records with my mother."],["Vale","Why help her after what I did?"],["Kai","She didn’t do it."]],
- "destroy":[["Kai","Erase it. Nobody else gets turned into a sample."],["Vale","What am I supposed to tell my daughter?"],["Kai","The truth. Then we start again, with volunteers."]]}
+  {
+    "intro": [
+      ["Mom","Kai, I’ve got ten minutes left on break. Where’s my dinner?"],
+      ["Kai","Two deliveries ahead of you. I’m cutting through Mercy now."],
+      ["Pilot","Mayday, Mercy! Tail rotor’s gone. We’re coming down over pediatrics!"],
+      ["Mom","Kai? What was that?"],
+      ["Kai","Get the kids away from those windows, Mom. I’ll call you back."]
+    ],
+    "mid": [["Pilot","The nose is dropping! Give me another line!"]],
+    "end": [
+      ["Pilot","We’re on the pad. All six patients made it. Thanks, Skyhook."],
+      ["Kai","Professor, I caught the helicopter. My hands started tingling before it dropped."],
+      ["Vale","Like the night of the accident? We’ll check that tomorrow, Kai."],
+      ["Vale","Someone took my sample case during the evacuation. The tracker’s moving east."],
+      ["Kai","You stayed with me all night after that fire. Send me the location."]
+    ]
+  },
+  {
+    "intro": [
+      ["Vale","The case is aboard the eastbound train. Can you see it?"],
+      ["Kai","I’m on the roof. We just blew straight through the station."],
+      ["Vale","Dispatch says the brakes are gone. There’s a work crew ahead."],
+      ["Kai","I’ll web the rails. Tell dispatch to get them out of there."]
+    ],
+    "mid": [["Kai","Come on. Just a little slower."]],
+    "end": [
+      ["Kai","We stopped short. The crew’s safe. Found your case under a seat."],
+      ["Vale","Is the blue vial still inside?"],
+      ["Kai","No. Hang on. Somebody’s lifting cars outside the Federal Reserve."],
+      ["Kai","He’s putting a blue vial into his belt."]
+    ]
+  },
+  {
+    "intro": [
+      ["Dreadweight","Load the cash. You’ve got until my arm gets tired."],
+      ["Kai","Dreadweight, there’s a driver in that car. Put him down."],
+      ["Dreadweight","You want him down fast or slow?"],
+      ["Vale","Boost your suit, Kai. Bind the gravity rig before you pull him down."]
+    ],
+    "mid": [["Kai","Easy. Let those tires touch first."]],
+    "end": [
+      ["Kai","The driver’s out. Where did you get that vial?"],
+      ["Dreadweight","Mirage handed it to me at the station. Said it’d double my range."],
+      ["Kai","That’s my name on the label. That’s the date of the fire."],
+      ["Dreadweight","Want answers? Follow the cable. It runs to the power exchange."]
+    ]
+  },
+  {
+    "intro": [
+      ["Voltra","Hands off that relay. It’s been draining me for an hour."],
+      ["Kai","I’m trying to disconnect it. Why are you aiming at me?"],
+      ["Voltra","I can’t stop the discharge. When my hands light up, move!"]
+    ],
+    "mid": [["Voltra","Again! Get clear!"]],
+    "end": [
+      ["Voltra","It burned out. I can finally feel my fingers."],
+      ["Kai","I’m Kai. Usually I just deliver food to this building."],
+      ["Voltra","Zoya Khan. Call me Voltra on the radio. Keep your real name off it."],
+      ["Voltra","That relay recorded my lightning. Your blood was holding the charge."],
+      ["Kai","Mirage supplied the vial. Can we trace her?"],
+      ["Voltra","Glass Arcade. I’ll power your webs if you need me."]
+    ]
+  },
+  {
+    "intro": [
+      ["Mirage","Did Dreadweight tell you I stole that case? He watched me do it."],
+      ["Kai","You put my blood in his rig. Who asked you to do that?"],
+      ["Mirage","Catch me first."],
+      ["Voltra","Only one can hurt you. Trust that tingle, Kai."]
+    ],
+    "mid": [["Kai","There. I felt it."]],
+    "end": [
+      ["Mirage","Vale hired me. He needed to know if your blood could carry powers."],
+      ["Kai","He asked me to get that case back."],
+      ["Mirage","Of course he did. He needed you close enough to record the results."],
+      ["Voltra","Kai, emergency call from Canal Street. Tidebreaker’s flooded the rail underpass."],
+      ["Kai","That’s the evacuation route from Mercy."]
+    ]
+  },
+  {
+    "intro": [
+      ["Mom","Kai? We got the kids out. I’m back in Emergency."],
+      ["Kai","Did the last bus make it across Canal Street?"],
+      ["Mom","No. The driver just called. The current’s pulling them under the tracks."],
+      ["Tidebreaker","Vale dumped his lab waste in my river. Now he gets it back."],
+      ["Kai","There are kids on that bus! Give me a minute to pull them clear."]
+    ],
+    "mid": [["Kai","The line’s holding. Keep the doors shut!"]],
+    "end": [
+      ["Kai","Mom, the bus is clear. Can you send someone to the south entrance?"],
+      ["Mom","Already sent two crews. How do you know where it stopped?"],
+      ["Kai","I was passing on my bike."],
+      ["Mom","Kai, your bike’s still locked outside my ward."],
+      ["Voltra","Kai, I need you in Times Square. Those drones followed the evacuees."]
+    ]
+  },
+  {
+    "intro": [
+      ["Voltra","I tried frying one. The whole swarm fired my lightning back at me."],
+      ["Swarm","Charge acquired. Assembling containment unit."],
+      ["Kai","Same trick as the relay. Get those people inside. I’ll split it apart."]
+    ],
+    "mid": [["Voltra","Aim for the joints!"]],
+    "end": [
+      ["Swarm","Transfer complete. Nullwright online."],
+      ["Voltra","Nullwright’s receiver is inside Vale’s lab. Here’s the first recording."],
+      ["Vale","Override the safety lock. Leave Reyes in the chamber."],
+      ["Kai","I spent months blaming myself. He let me apologize to him."],
+      ["Voltra","Want me to come with you?"],
+      ["Kai","Yeah. I don’t think I can ask him alone."]
+    ]
+  },
+  {
+    "intro": [
+      ["Kai","You locked me in. You heard me banging on the glass."],
+      ["Vale","I did. Your cells were the only match for my daughter."],
+      ["Kai","Elise used to beat me at cards while we waited for her treatments."],
+      ["Vale","She can barely hold the cards now. I’m running out of time."],
+      ["Kai","I would’ve helped you. You never even asked."],
+      ["Vale","You might have said no."]
+    ],
+    "mid": [["Voltra","Cut the cables!"]],
+    "end": [
+      ["Kai","Zoya, I can’t make a web. Even the tingling’s gone."],
+      ["Vale","The transfer finished before you cut the last cable. I’m sorry, Kai."],
+      ["Voltra","He’s taking the rig to Meridian Spire. That surge hit Mercy too."],
+      ["Mom","Kai? The ceiling came down. I’m by the ambulance doors."],
+      ["Kai","Stay on the phone, Mom. I’m coming."]
+    ]
+  },
+  {
+    "intro": [
+      ["Mom","I can hear you outside. Don’t move the slab yet."],
+      ["Kai","Mom, I can’t lift it."],
+      ["Mom","Use that rail as a lever. I’ll pull my leg free. Together, okay?"],
+      ["Kai","Okay. On three."]
+    ],
+    "mid": [["Mom","A little higher. Almost there."]],
+    "end": [
+      ["Mom","That crooked seam on your glove. I sewed that at our kitchen table."],
+      ["Kai","I wanted to tell you. I was scared you’d make me stop."],
+      ["Mom","I might have. Today you brought twelve of my kids home."],
+      ["Kai","Please don’t tell anyone."],
+      ["Mom","I won’t. But tomorrow we’re having breakfast. No deliveries. No mask."],
+      ["Voltra","Kai, the relay works both ways. I can send your charge back."],
+      ["Kai","Do it. I promised someone I’d be home for breakfast."]
+    ]
+  },
+  {
+    "intro": [
+      ["Kai","I can feel it in my fingers again. How long have I got?"],
+      ["Voltra","Until my charge runs out. Break his shield. I’ll cover the climb."],
+      ["Vale","If you shut down Nullwright, what do I tell Elise?"],
+      ["Kai","Tell her you had people willing to help. You still do."]
+    ],
+    "mid": [["Voltra","He’s heading up! Follow him!"]],
+    "summit": [["Vale","Please, Kai. She’s dying."]],
+    "end": [
+      ["Voltra","The rig’s offline. There’s one copy of the cure data left."],
+      ["Kai","Those names beside it. Are those the people he took powers from?"],
+      ["Voltra","Every one. Including you. Mercy can seal the files, but there’s a risk."],
+      ["Kai","And if I erase them, Elise has to start from scratch."]
+    ],
+    "save": [
+      ["Kai","Send the cure to Mercy. Ask Mom to seal the donor records."],
+      ["Vale","After everything I did, you’d still help her?"],
+      ["Kai","Elise didn’t lock that door."],
+      ["Mom","The files are safe. Now, how do you want your eggs?"],
+      ["Kai","Scrambled. I’m on my way."]
+    ],
+    "destroy": [
+      ["Kai","Erase it. Nobody agreed to have their name in there."],
+      ["Vale","She doesn’t have time to wait for another donor."],
+      ["Kai","She’s got one. This time, I get to say yes."],
+      ["Mom","I’ll call the transplant team. You’re still coming to breakfast, right?"],
+      ["Kai","Yeah. Save me a seat."]
+    ]
+  }
 ]

@@ -61,7 +61,7 @@ export class MissionSystem {
   get m(){return missions[this.index]}
   get action(){return isAction(this.phase)}
   get powerless(){return this.index===8 || this.index===7 && this.phase==='end'}
-  get canCall(){return !this.powerless && (this.index>=4 && this.index<freeRoam || this.index===freeRoam && this.unlocked>=4)}
+  get canCall(){return !this.powerless && this.index>=4 && this.index<freeRoam}
   get key(){return this.phase==='climb'?'':this.m?.key??''}
   get goal(){return this.phase==='summit'?5:this.m?.goal??1}
   get trainSpeed(){return 28*(1-this.value/this.goal)}
@@ -87,6 +87,7 @@ export class MissionSystem {
   }
   private enter(phase:Phase){
     this.phase=phase;
+    if(phase==='roam')this.ally=0;
     this.elapsed=this.value=this.boost=this.shot=this.dodge=0;
     this.wave=this.savedWave=-1;
     this.mid=this.danger=false;this.hit=false;this.damage=0;this.subtitle=undefined;
