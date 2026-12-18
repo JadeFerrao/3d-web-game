@@ -51,9 +51,14 @@ export class Weather {
     const rain=u.rain.value=Math.max(this.stormStrength,1-smooth(Math.abs(h-15),.39,1.25),
       1-smooth(Math.abs(h-21.75),.46,1.32));
     const sun=u.sun.value.set(-Math.cos(a)*.85,height,-.48).normalize();
+    // Move the shadow volume with the streamed city, in steps to avoid shimmer.
+    const target=this.key.target.position;
+    const recenter=target.distanceToSquared(eye)>80*80;
+    if(recenter)target.copy(eye);
     this.key.position.copy(sun).multiplyScalar(480);
     this.key.position.y=Math.max(38,this.key.position.y);
     if(height<0)this.key.position.y=38-height*310;
+    this.key.position.add(target);
     this.key.color.setHex(0xffefd1).lerp(this.color.setHex(0xff9953),dusk)
       .lerp(this.color.setHex(0x83b6ff),night);
     this.key.intensity=(.62+day*2.61)*(1-rain*.76);
@@ -61,12 +66,13 @@ export class Weather {
     this.fill.groundColor.setHex(0xeacfb8).lerp(this.color.setHex(0x78527d),night);
     this.fill.intensity=(.48+1.32*day)*(1-rain*.27);
     this.bounce.intensity=.34+.28*day;
+    this.scene.environmentIntensity=(.045+.19*day)*(1-.33*rain);
     if(this.scene.fog instanceof THREE.Fog){
       this.scene.fog.color.setHex(0xc2deeb).lerp(this.color.setHex(0xffad80),dusk)
         .lerp(this.color.setHex(0x213357),night);
       this.scene.fog.far=470-165*rain;
     }
-    if(renderer && Math.abs(h-this.shadowAt)>.041){
+    if(renderer && (recenter || Math.abs(h-this.shadowAt)>.041)){
       renderer.shadowMap.needsUpdate=true;
       this.shadowAt=h;
     }

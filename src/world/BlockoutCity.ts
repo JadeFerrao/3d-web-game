@@ -424,7 +424,8 @@ export class BlockoutCity {
     for(const lamp of lampTransforms) lamp.rotY+=Math.PI;
     this.populateStreets(rng);
     landmarks(this.group,this.physics,this.buildingFootprints,this.parkFootprints,this.treeHooks);
-    this.districts=new Districts(this.group,this.physics,glass,this.buildingFootprints,this.treeHooks);
+    const streetMaterial=pavement(new THREE.MeshStandardMaterial({roughness:.84}),this.weather);
+    this.districts=new Districts(this.group,this.physics,glass,streetMaterial,this.buildingFootprints,this.treeHooks);
     // Build one InstancedMesh per unique (StreetModel, material) part!
     for (const [asset, transforms] of buckets.entries()) {
       if (transforms.length === 0) continue;

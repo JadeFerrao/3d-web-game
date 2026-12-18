@@ -1,5 +1,15 @@
 # Credits & Asset Attribution
 
+## Skyhook street materials and lighting
+
+The following [Poly Haven assets are CC0](https://polyhaven.com/license). Local copies are in `src/public/materials`.
+
+- [Asphalt 02](https://polyhaven.com/a/asphalt_02) supplies the asphalt color, OpenGL normal map and packed ambient occlusion, roughness and metalness map.
+- [Concrete Wall 004](https://polyhaven.com/a/concrete_wall_004) supplies the concrete color.
+- [Urban Street 01](https://polyhaven.com/a/urban_street_01) supplies the HDR environment for light and reflections.
+
+## Kenney
+
 The imported asset packs are **CC0 (Public Domain)** works by **Kenney** ([kenney.nl](https://kenney.nl)).
 
 ## Included Kenney Packs

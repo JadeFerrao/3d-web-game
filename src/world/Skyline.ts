@@ -233,16 +233,51 @@ export function buildSkyline(group: THREE.Group, buildings: BuildingFootprint[],
   return glass;
 }
 
-// World-space paper grain, paving seams, and a painted double centre line.
+// Share the scanned materials across intersections, street tiles and sidewalks.
+let streetMaps:THREE.Texture[]|undefined;
+function pavementMaps(){
+  if(!streetMaps){
+    const loader=new THREE.TextureLoader();
+    streetMaps=['asphalt','asphalt-normal','asphalt-arm','concrete'].map(name=>{
+      const map=loader.load('/materials/'+name+'.jpg');
+      if(name==='asphalt' || name==='concrete')map.colorSpace=THREE.SRGBColorSpace;
+      map.wrapS=map.wrapT=THREE.RepeatWrapping;
+      map.anisotropy=4;
+      return map;
+    });
+  }
+  return streetMaps;
+}
+
 export function pavement(source: THREE.Material,weather:Weather) {
-  const mat=source.clone();
+  const mat=source.clone() as THREE.MeshStandardMaterial;
+  if(typeof document==='undefined')return mat;
+  const [albedo,normal,arm,concrete]=pavementMaps();
+  mat.normalMap=normal;
+  mat.normalScale.set(.42,.42);
+  mat.roughnessMap=arm;
+  mat.aoMap=arm;
+  mat.aoMapIntensity=.34;
   mat.onBeforeCompile=shader=>{
-    Object.assign(shader.uniforms,weather.sky);
+    Object.assign(shader.uniforms,weather.sky,{asphalt:{value:albedo},concrete:{value:concrete}});
     shader.vertexShader='varying vec3 street;\n'+shader.vertexShader.replace('#include <worldpos_vertex>', `
       #include <worldpos_vertex>
       street=worldPosition.xyz;
+      vNormalMapUv=vRoughnessMapUv=vAoMapUv=street.xz/5.8;
     `);
-    shader.fragmentShader='uniform float rain,daylight; varying vec3 street;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+    shader.fragmentShader='uniform sampler2D asphalt, concrete; uniform float rain,daylight; varying vec3 street;\n'+shader.fragmentShader
+      .replace('#include <color_fragment>',`
+        #include <color_fragment>
+        vec3 grain=texture2D(asphalt,vNormalMapUv).rgb;
+        vec3 cement=texture2D(concrete,street.xz/3.6).rgb;
+        float paint=smoothstep(.16,.46,diffuseColor.r);
+        vec3 surface=street.y>.3 ? cement*5.2 : mix(grain*8.,vec3(.93),paint);
+        diffuseColor.rgb*=mix(vec3(1.),clamp(surface,.25,2.25),.82);
+      `)
+      .replace('#include <roughnessmap_fragment>',`
+        #include <roughnessmap_fragment>
+        roughnessFactor=mix(roughnessFactor,max(.14,roughnessFactor*.37),rain);
+      `).replace('#include <opaque_fragment>',`
       vec2 block=abs(mod(street.xz+45.,90.)-45.);
       float curb=min(block.x,block.y);
       float n=fract(52.982*fract(dot(floor(street.xz*32.),vec2(.06711,.00584))));
@@ -258,7 +293,7 @@ export function pavement(source: THREE.Material,weather:Weather) {
       float along=max(block.x,block.y);
       float lamps=length(vec2(curb-8.,mod(along,18.)-9.));
       outgoingLight+=vec3(1.,.55,.18)*exp(-lamps*.57)*(1.-daylight);
-      float reflectivity=pow(1.-abs(normal.z),2.);
+      float reflectivity=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
       float ripple=sin(street.x*3.5+street.z*.33+sin(street.z*1.4))+sin(street.z*2.7+street.x*.42);
       float shine=.17+.12*n+.065*ripple+.57*exp(-.19*lamps)*smoothstep(4.,9.,curb);
       outgoingLight=mix(outgoingLight,outgoingLight*.56+vec3(.126,.188,.27)*(.18+shine*reflectivity),rain);

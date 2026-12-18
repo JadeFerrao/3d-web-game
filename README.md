@@ -39,7 +39,7 @@ Start near Midtown High School and Riverside Park. The minimap marks schools wit
 | G / X | Lift and throw a vehicle / smash it. Aim at another car before throwing |
 | J | Web shot. Aim at glass or use in combat |
 | C | Call Voltra after Sparks. Seven seconds of charged webs, 24-second cooldown |
-| N / B | Advance weather and time / toggle bloom |
+| N / B | Advance weather and time / toggle cinematic graphics |
 | Esc / F3 | Pause / show diagnostics |
 
 ## Campaign
@@ -47,6 +47,14 @@ Start near Midtown High School and Riverside Park. The minimap marks schools wit
 Mission prompts take priority over ordinary keyboard bindings. W reinforces the helicopter in Late Shift. Q dodges in Sparks and E webs Mirage, temporarily replacing those camera turns. Use the mouse to aim at the amber pulse. F fires blasts during Times Square Swarm, so use left mouse to swing. J targets the fight in Heavy Money, The Mask Slips and Borrowed Sky. C now calls Voltra, V drops from walls, and R lifts rubble in Just Kai.
 
 Hold M to brake the train. In High Water, stand on the south side of the bus and hold M. Tension takes time to build. Pull the bus seven metres toward safety. Releasing the line lets the current drag it back under Crossrail. Press H before using J against Dreadweight. In Borrowed Sky, break the shield, climb the spire and fight on the roof. The base, climb, and summit have separate checkpoints. Space or Enter skips dialogue. Choose 1 to save the cure or 2 to destroy the archive.
+
+## Graphics and 3D assets
+
+Both modes use local HDR lighting and scanned road materials. Press **B** during play to load cinematic mode with half-resolution ambient occlusion, bloom and SMAA edge smoothing. Press **B** again for standard mode. Standard mode starts by default and is available on devices without floating-point render targets. Use **F3** to compare frame times.
+
+Run `npm run asset:optimize -- input.glb output.glb` to compress a self-contained GLB with glTF Transform and Meshoptimizer. This works without Blender. The command checks that the output decodes and refuses to replace existing files. Mesh quantization can change fine detail, so review the result before publishing. The asset loader supports Meshopt. The production build includes only media selected in `vite.config.ts`.
+
+Run `npm run test:graphics -- http://127.0.0.1:5173/` with the local server address to check the material downloads, graphics toggle, resize and rainy weather in Playwright Chromium.
 
 ## Authoring and checks
 

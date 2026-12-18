@@ -1,8 +1,6 @@
 import * as THREE from 'three';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import type { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import { Story } from './ui/Story';
 import { GameAudio } from './Audio';
 import { CONFIG } from './config';
@@ -52,7 +50,7 @@ class Game {
   private pressed=new Set<string>();
   private trainPoint=new THREE.Vector3();
 
-  // Optional subtle bloom pipeline (toggled via B)
+  private loadingFilm=false;
   private composer?: EffectComposer;
   private readonly audio = new GameAudio();
   private paused = true;
@@ -124,6 +122,11 @@ class Game {
     this.renderer.info.autoReset = false;
 
     this.scene = scene;
+    // Keep the animated sky. Use a local image only for surface reflections.
+    new RGBELoader().load('/materials/city.hdr',map=>{
+      map.mapping=THREE.EquirectangularReflectionMapping;
+      scene.environment=map;
+    },undefined,()=>console.warn('HDR environment unavailable. Using sky lights.'));
 
     this.input = new InputManager(canvas);
     this.missions=new MissionSystem();
@@ -224,17 +227,22 @@ class Game {
     this.input.onBloomToggle(() => {
       if(this.paused) return;
       this.bloomEnabled = !this.bloomEnabled;
-      if(!this.composer) {
-        this.composer = new EffectComposer(this.renderer);
-        this.composer.addPass(new RenderPass(this.scene, this.cameraController.camera));
-        this.composer.addPass(new UnrealBloomPass(
-          new THREE.Vector2(window.innerWidth, window.innerHeight),
-          CONFIG.postProcessing.bloomStrength,
-          CONFIG.postProcessing.bloomRadius,
-          CONFIG.postProcessing.bloomThreshold,
-        ));
-        this.composer.addPass(new OutputPass());
+      if(!this.composer && this.bloomEnabled && !this.loadingFilm) {
+        if(!this.renderer.extensions.has('EXT_color_buffer_float')){
+          this.bloomEnabled=false;
+          this.hud.say('Graphics','This device needs the standard graphics mode.');
+          return;
+        }
+        this.loadingFilm=true;
+        void import('./world/Film').then(({cinematic})=>{
+          this.composer=cinematic(this.renderer,this.scene,this.cameraController.camera);
+        }).catch(error=>{
+          this.bloomEnabled=false;
+          console.warn('Cinematic effects unavailable',error);
+          this.hud.say('Graphics','Using standard graphics.');
+        }).finally(()=>this.loadingFilm=false);
       }
+      this.hud.say('Graphics',this.bloomEnabled?'Cinematic · Contact shadows, bloom and SMAA':'Standard');
     });
 
     // Pre-allocate high-speed wind streaks
@@ -590,7 +598,7 @@ class Game {
     this.debugSnapshot.grounded = this.player.isGrounded();
     this.debugSnapshot.swinging = this.player.isSwinging();
     this.debugSnapshot.anchorReady = this.player.isAnchorAvailable();
-    this.debugSnapshot.bloomEnabled = this.bloomEnabled;
+    this.debugSnapshot.bloomEnabled = this.bloomEnabled && !!this.composer;
 
     this.hud.update(dt,this.debugSnapshot,missionStatus,this.cameraController.camera,
       this.player.carrying?this.traffic.fleet.hint:this.traffic.hint || this.traffic.fleet.hint,

@@ -11,18 +11,20 @@ export class Districts {
   private active=new Map<string,Parcel>();
   private lots:T.InstancedMesh;
   private surfaces:T.InstancedMesh;
+  private streets:T.InstancedMesh;
   private trees:T.InstancedMesh;
   private matrix=new T.Matrix4();
   private count:number;
   private fixedTrees:number;
   private last='';
-  constructor(group:T.Group,private physics:PhysicsWorld,material:T.Material,private buildings:BuildingFootprint[],private hooks:T.Vector3[]=[]){
+  constructor(group:T.Group,private physics:PhysicsWorld,material:T.Material,streetMaterial:T.Material,private buildings:BuildingFootprint[],private hooks:T.Vector3[]=[]){
     this.fixedTrees=hooks.length;
     this.count=buildings.length;
     this.lots=new T.InstancedMesh(new T.BoxGeometry(),material,1100);
     this.surfaces=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial({roughness:.74}),3400);
+    this.streets=new T.InstancedMesh(new T.BoxGeometry(),streetMaterial,15*15*2);
     this.trees=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({color:0x447047}),600);
-    for(const m of [this.lots,this.surfaces,this.trees]){
+    for(const m of [this.lots,this.surfaces,this.streets,this.trees]){
       m.frustumCulled=false;
       m.count=0;m.receiveShadow=true;group.add(m);
     }
@@ -50,10 +52,9 @@ export class Districts {
     this.last=cell;
     this.buildings.length=this.count;
     this.hooks.length=this.fixedTrees;
-    this.lots.count=this.surfaces.count=this.trees.count=0;
+    this.lots.count=this.surfaces.count=this.streets.count=this.trees.count=0;
     const c=new T.Color();
-    const box=(x:number,y:number,z:number,w:number,h:number,d:number,tint:number)=>{
-      const m=this.surfaces;
+    const box=(x:number,y:number,z:number,w:number,h:number,d:number,tint:number,m=this.surfaces)=>{
       m.setColorAt(m.count,c.setHex(tint));m.setMatrixAt(m.count++,this.matrix.makeScale(w,h,d).setPosition(x,y,z));
     };
     const previous=this.active;
@@ -68,12 +69,9 @@ export class Districts {
       if(!close && bodies.length)this.unload(chunk);
       const load=close&&!bodies.length;
       if(load)bodies.push(this.physics.createStaticBox(x,.25,z,36,.11,36).parent()!);
-      box(x,.26,z,72,.2,72,0x93999d);
-      box(x,.087,z,90,.16,90,0x39414b);
-      for(const d of [-45,45]){
-        box(x+d,.179,z,.14,.008,69,0xeab256);
-        box(x,.179,z+d,69,.008,.14,0xeab256);
-      }
+      // The pavement shader draws lane markings continuously across district edges.
+      box(x,.26,z,72,.2,72,0x93999d,this.streets);
+      box(x,.087,z,90,.16,90,0x39414b,this.streets);
       for(const dx of [-34,34]){
         if(close)this.hooks.push(new T.Vector3(x+dx,6,z));
         box(x+dx,2.64,z,.32,4.8,.32,0x514331);
@@ -87,7 +85,7 @@ export class Districts {
       }
     }
     previous.forEach(chunk=>this.unload(chunk));
-    for(const m of [this.lots,this.trees,this.surfaces]){
+    for(const m of [this.lots,this.trees,this.surfaces,this.streets]){
       m.instanceMatrix.needsUpdate=true;
       if(m.instanceColor)m.instanceColor.needsUpdate=true;
     }

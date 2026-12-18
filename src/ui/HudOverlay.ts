@@ -21,7 +21,7 @@ const controls = [
   ['Space','Jump / high launch / skip scene'],['Hold Space','Glide while falling'],['Shift','Sprint / reel / fast climb'],
   ['W into wall','Climb · A / D sideways · S down'],['G','Lift or throw a car'],['X','Smash a nearby car'],
   ['M','Hold train or anchor bus'],['H','Boost against Dreadweight'],['T','Talk / call Pepper'],['J','Web strike / break window'],['C','Call Voltra after Sparks'],['V','Drop from wall'],['Y','Hook helicopter / detach'],
-  ['N','Advance time / weather'],['Ctrl','Dive in midair'],['R','Lift rubble during Just Kai'],['W / Q / E / F','Mission prompts override normal keys'],['B','Toggle bloom'],['F3 / `','Performance stats'],['Esc','Pause'],
+  ['N','Advance time / weather'],['Ctrl','Dive in midair'],['R','Lift rubble during Just Kai'],['W / Q / E / F','Mission prompts override normal keys'],['B','Cinematic graphics'],['F3 / `','Performance stats'],['Esc','Pause'],
 ];
 
 export class HudOverlay {
@@ -198,7 +198,7 @@ export class HudOverlay {
         ['G / X','Iron Man or Hulk only · lift, throw or smash nearby cars'],
         ['Captain America','Throw a returning shield · reduced collision and attack damage'],
         ['Black Widow','Stun with Widow’s Bite · Ctrl to dodge'],
-        ['T','Talk to residents'],['N','Advance time and weather'],['Esc','Pause and change heroes']
+        ['T','Talk to residents'],['N','Advance time and weather'],['B','Cinematic graphics'],['Esc','Pause and change heroes']
       ]:controls;
       const panel=this.nodes.controls;
       panel.querySelector('h2')!.textContent=free?'Free roam controls':'Story controls';
@@ -296,7 +296,7 @@ export class HudOverlay {
     n.alt.textContent = Math.max(0,Math.round(s.playerPos.y-.9))+' m ALT  /  '+s.stateLabel;
     if(this.debugVisible) {
       const p = s.playerPos;
-      n['debug-body'].textContent = `FPS: ${s.fps.toFixed(0)} (${s.frameMs.toFixed(1)} ms)\nDraw calls: ${s.drawCalls} · ${s.triangles.toLocaleString()} triangles\nPos: ${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}\nState: ${s.stateLabel} | Ground: ${s.grounded?'YES':'NO'} | Bloom: ${s.bloomEnabled?'ON':'OFF'}`;
+      n['debug-body'].textContent = `FPS: ${s.fps.toFixed(0)} (${s.frameMs.toFixed(1)} ms)\nDraw calls: ${s.drawCalls} · ${s.triangles.toLocaleString()} triangles\nPos: ${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}\nState: ${s.stateLabel} | Ground: ${s.grounded?'YES':'NO'} | Cinematic: ${s.bloomEnabled?'ON':'OFF'}`;
     }
   }
 }

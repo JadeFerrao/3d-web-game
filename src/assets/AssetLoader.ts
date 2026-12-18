@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTF, GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 
@@ -45,7 +46,7 @@ export interface AnimatedCharacterInstance {
  * enables shadow casting/receiving, and merges multi-part meshes per material for InstancedMesh.
  */
 export class AssetLoader {
-  private readonly gltfLoader = new GLTFLoader();
+  private readonly gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   private readonly textureLoader = new THREE.TextureLoader();
 
   private readonly gltfCache = new Map<string, Promise<GLTF>>();
